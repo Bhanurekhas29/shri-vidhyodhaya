@@ -1,0 +1,34 @@
+/* Courses - core curriculum */
+.ccu { max-width: 1440px; margin: 0 auto; padding: 70px clamp(20px, 4vw, 48px) 80px; scroll-margin-top: 90px; }
+.ccu-head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; margin-bottom: 44px; opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.ccu.in .ccu-head { opacity: 1; transform: none; }
+.ccu-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 18px; font: 700 0.78rem var(--font-label); letter-spacing: 0.06em; text-transform: uppercase; color: #2f6fd0; background: #e8f1ff; border: 1px solid #cfe0fa; border-radius: 99px; }
+.ccu-pill svg { width: 16px; height: 16px; }
+.ccu-head h2 { max-width: 760px; margin: 0; font-size: clamp(1.8rem, 3.8vw, 2.6rem); line-height: 1.2; color: var(--navy); }
+.ccu-head h2 em { font-style: normal; color: var(--pink); }
+.ccu-text { max-width: 760px; margin: 0; color: #5b6478; line-height: 1.7; }
+
+.ccu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 32px; max-width: 1180px; margin: 0 auto; }
+.ccu-card { display: flex; flex-direction: column; align-items: flex-start; padding: 12px 12px 24px; color: #fff; background: var(--tc); border-radius: 30px; box-shadow: 0 16px 36px rgba(28, 44, 75, 0.12); opacity: 0; transform: translateY(34px); transition: opacity 0.6s ease var(--d), transform 0.6s ease var(--d), box-shadow 0.3s; }
+.ccu.in .ccu-card { opacity: 1; transform: none; }
+.ccu.in .ccu-card:hover { transform: translateY(-8px); box-shadow: 0 24px 46px rgba(28, 44, 75, 0.2); transition-delay: 0s; }
+.ccu-ph { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 20px; }
+.ccu-ph img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.ccu-card:hover .ccu-ph img { transform: scale(1.06); }
+.ccu-ic { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 40px; height: 40px; color: var(--tc); background: #fff; border-radius: 50%; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18); }
+.ccu-ic svg { width: 20px; height: 20px; }
+.ccu-card h3 { margin: 20px 12px 0; font-size: 1.25rem; color: #fff; }
+.ccu-card p { margin: 10px 12px 0; font-size: 0.95rem; line-height: 1.65; color: rgba(255, 255, 255, 0.88); }
+.ccu-card small { margin: auto 12px 0; padding: 7px 16px; font: 700 0.76rem var(--font-label); background: rgba(255, 255, 255, 0.22); border-radius: 99px; }
+.ccu-card p + small { margin-top: 18px; }
+
+@media (max-width: 960px) {
+  .ccu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+@media (max-width: 620px) {
+  .ccu { padding: 50px 16px 60px; }
+  .ccu-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ccu-head, .ccu-card { opacity: 1; transform: none; transition: none; }
+}

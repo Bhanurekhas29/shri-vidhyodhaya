@@ -1,0 +1,26 @@
+/* Courses - Play, Explore, Discover & Grow */
+.cex { background: linear-gradient(#fdf1f4, #f3f8fc); padding: 76px clamp(20px, 4vw, 48px); }
+.cex-head { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 760px; margin: 0 auto 44px; text-align: center; opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.cex.in .cex-head { opacity: 1; transform: none; }
+.cex-pill { margin: 0; padding: 8px 18px; font: 700 0.78rem var(--font-label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue, #2f6fd0); background: #fff; border: 1px solid #d9e6fa; border-radius: 99px; }
+.cex-head h2 { margin: 0; font-size: clamp(1.9rem, 3.8vw, 2.7rem); line-height: 1.15; color: var(--navy); }
+.cex-head h2 em { font-style: normal; color: var(--pink); }
+.cex-tag { margin: 0; font: 700 1rem var(--font-label); color: var(--pink); }
+.cex-text { margin: 0; color: #4d566b; line-height: 1.75; }
+
+.cex-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 1180px; margin: 0 auto; }
+.cex-card { text-align: center; opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease var(--d), transform 0.6s ease var(--d); }
+.cex.in .cex-card { opacity: 1; transform: none; }
+.cex-ph { position: relative; aspect-ratio: 1.25 / 1; margin-bottom: 18px; background: #fff; border: 3px solid var(--tt); border-radius: 38px; box-shadow: 0 18px 40px rgba(28, 44, 75, 0.1); transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s; }
+.cex-ph img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 35px; }
+.cex.in .cex-card:hover .cex-ph { transform: translateY(-6px); border-color: var(--tc); box-shadow: 0 24px 50px rgba(28, 44, 75, 0.16); }
+.cex-ic { position: absolute; top: -10px; right: -8px; display: grid; place-items: center; width: 38px; height: 38px; color: #fff; background: var(--tc); border-radius: 50%; box-shadow: 0 8px 16px rgba(28, 44, 75, 0.2); }
+.cex-ic svg { width: 19px; height: 19px; }
+.cex-card h3 { margin: 0 0 8px; font-size: 1.08rem; line-height: 1.3; color: var(--navy); }
+.cex-card p { max-width: 340px; margin: 0 auto; font-size: 0.9rem; line-height: 1.65; color: #5b6478; }
+
+@media (max-width: 960px) { .cex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .cex { padding: 52px 18px; }
+  .cex-grid { grid-template-columns: 1fr; gap: 34px; }
+}

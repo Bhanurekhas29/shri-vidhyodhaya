@@ -1,0 +1,78 @@
+/* Home: Admission Enquiry form section */
+.enq { background: #1f7a74; padding: 70px 20px; opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; scroll-margin-top: 80px; }
+.enq.in { opacity: 1; transform: none; }
+.enq-in { max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.enq-copy { color: #fff; }
+.enq-pill { display: inline-block; margin: 0 0 24px; padding: 9px 18px; border-radius: 999px; background: rgba(255, 255, 255, .22); font: 600 .82rem/1 'DM Sans', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.enq-copy h2 { margin: 0 0 24px; color: #fff; font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1.18; }
+.enq-text { margin: 0 0 28px; font-size: 1.15rem; line-height: 1.75; opacity: .95; }
+.enq-ticks { list-style: none; margin: 0 0 34px; padding: 0; display: grid; gap: 16px; }
+.enq-ticks li { display: flex; align-items: center; gap: 14px; font-size: 1.05rem; }
+.enq-ticks svg { flex: none; width: 22px; height: 22px; }
+.enq-desk { padding: 26px 30px; border-radius: 24px; background: rgba(255, 255, 255, .2); }
+.enq-desk small { display: block; margin-bottom: 14px; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+/* Both numbers sit in one line (they wrap only when the screen is too narrow); icon first, then the number */
+.enq-desk ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.enq-desk li { display: flex; align-items: center; gap: 12px; }
+.enq-desk li > a, .enq-desk li > .enq-deskic { order: -1; }
+.enq-desk b { font: 600 clamp(1rem, 1.7vw, 1.3rem) Poppins, sans-serif; white-space: nowrap; }
+.enq-desk a, .enq-deskic { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 16px; background: #fff; color: #1f7a74; transition: transform .2s; }
+.enq-desk a:hover { transform: scale(1.08) rotate(-6deg); }
+.enq-desk a svg, .enq-deskic svg { width: 24px; height: 24px; animation: enq-ring 2.6s ease-in-out infinite; }
+.enq-desk li:nth-child(2) a svg { animation-delay: .5s; }
+@keyframes enq-ring { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(-14deg); } 80% { transform: rotate(14deg); } 85% { transform: rotate(-10deg); } 90% { transform: rotate(8deg); } }
+
+.enq-card { padding: 44px 48px 36px; border-radius: 40px; background: #fff; box-shadow: 0 24px 50px rgba(10, 50, 48, .35); }
+.enq-card h3 { margin: 0 0 12px; font-size: 1.7rem; color: #1c2c4b; }
+.enq-ftext { margin: 0 0 24px; color: #4b5568; line-height: 1.6; }
+.enq-card label { display: block; margin: 18px 0 8px; font: 700 .92rem 'DM Sans', sans-serif; color: #1a1a1a; }
+.enq-card input:not(.enq-trap), .enq-card select, .enq-card textarea { width: 100%; padding: 17px 20px; border: 2px solid transparent; border-radius: 16px; background: #eff4ed; color: #1c2c4b; font: 400 1.05rem 'DM Sans', sans-serif; transition: border-color .2s, background .2s; }
+.enq-card textarea { resize: vertical; min-height: 96px; }
+.enq-card ::placeholder { color: #8f9aa0; }
+.enq-card input:focus, .enq-card select:focus, .enq-card textarea:focus { outline: none; border-color: #1f7a74; background: #fff; }
+.enq-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.enq-names { align-items: end; }
+.enq-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.enq-err { margin: 16px 0 0; padding: 12px 16px; border-radius: 12px; background: #fde8ec; color: #b3203f; font-weight: 600; font-size: .95rem; }
+.enq-send { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 24px; padding: 18px; border: 0; border-radius: 16px; background: #f4c84a; color: #1c2c4b; font: 600 1.1rem Poppins, sans-serif; cursor: pointer; transition: background .2s, transform .2s; }
+.enq-send svg { width: 22px; height: 22px; transition: transform .2s; }
+.enq-send:hover:not(:disabled) { background: #f0b92a; transform: translateY(-2px); }
+.enq-send:hover:not(:disabled) svg { transform: translateX(4px); }
+.enq-send:disabled { opacity: .7; cursor: wait; }
+.enq-note { margin: 18px 0 0; text-align: center; color: #4b5568; font-size: .82rem; line-height: 1.6; }
+
+.enq-done { text-align: center; padding: 50px 10px; }
+.enq-done span { display: inline-grid; place-items: center; width: 84px; height: 84px; margin-bottom: 20px; border-radius: 50%; background: #e1f3e8; color: #2f8a55; animation: enq-pop .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+.enq-done svg { width: 44px; height: 44px; }
+@keyframes enq-pop { from { transform: scale(0); } }
+.enq-done h3 { margin: 0 0 24px; }
+.enq-done button { padding: 12px 26px; border: 2px solid #3b6963; border-radius: 999px; background: none; color: #3b6963; font: 600 1rem Poppins, sans-serif; cursor: pointer; }
+.enq-done button:hover { background: #3b6963; color: #fff; }
+
+@media (max-width: 1200px) {
+  .enq-desk { padding: 22px; }
+  .enq-desk b { font-size: .95rem; }
+  .enq-desk a, .enq-deskic { width: 38px; height: 38px; border-radius: 12px; }
+  .enq-desk a svg, .enq-deskic svg { width: 20px; height: 20px; }
+  .enq-desk ul { gap: 12px 18px; }
+  .enq-desk li { gap: 8px; }
+}
+@media (max-width: 980px) {
+  .enq-in { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 600px) {
+  .enq { padding: 56px 14px; }
+  .enq-card { padding: 30px 20px 26px; border-radius: 28px; }
+  .enq-row { grid-template-columns: 1fr; gap: 0; }
+  .enq-desk { padding: 18px 14px; }
+  .enq-desk b { font-size: .82rem; }
+  .enq-desk a, .enq-deskic { width: 34px; height: 34px; }
+  .enq-desk a svg, .enq-deskic svg { width: 18px; height: 18px; }
+  .enq-desk ul { gap: 10px; }
+  .enq-desk li { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enq { transition: none; }
+  .enq-desk a svg, .enq-deskic svg, .enq-done span { animation: none; }
+}
+

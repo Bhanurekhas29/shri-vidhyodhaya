@@ -1,0 +1,27 @@
+/* Home advantages settings page */
+.av-cards { display: grid; gap: 16px; }
+.av-card { padding: 14px; background: var(--bg-sage); border: 1.5px solid #e1e8e3; border-radius: 16px; }
+.av-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.av-top b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-heading); color: var(--navy); }
+.av-act { display: flex; gap: 6px; }
+.av-act button { display: grid; place-items: center; width: 36px; height: 36px; color: var(--navy); background: #fff; border: 1.5px solid #d5ddd8; border-radius: 10px; cursor: pointer; }
+.av-act button svg { width: 17px; height: 17px; }
+.av-act button:hover:not(:disabled) { color: #fff; background: var(--navy); border-color: var(--navy); }
+.av-act button:disabled { opacity: 0.4; cursor: default; }
+.av-act .del { color: #c0392b; background: #fdecea; border-color: #f4c5bf; }
+.av-act .del:hover:not(:disabled) { color: #fff; background: #c0392b; border-color: #c0392b; }
+.av-body { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; }
+.av-photo { display: grid; align-content: start; gap: 10px; }
+.av-photo img, .av-photo > span { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; border: 1.5px solid #e1e8e3; }
+.av-photo > span { display: grid; place-content: center; justify-items: center; gap: 4px; font-size: 0.85rem; color: var(--text-secondary); background: #fff; border-style: dashed; }
+.av-photo > span svg { width: 24px; height: 24px; }
+.av-fields { display: grid; gap: 12px; }
+.av-pick { display: flex; flex-wrap: wrap; gap: 18px 32px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e1e8e3; }
+.av-lbl { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+.av-swatches, .av-icons { display: flex; flex-wrap: wrap; gap: 8px; }
+.av-swatches button { width: 34px; height: 34px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1.5px #d5ddd8; cursor: pointer; transition: box-shadow 0.2s; }
+.av-swatches button.on { box-shadow: 0 0 0 3px var(--navy); }
+.av-icons button { display: grid; place-items: center; width: 40px; height: 40px; color: var(--navy); background: #fff; border: 1.5px solid #d5ddd8; border-radius: 12px; cursor: pointer; }
+.av-icons button svg { width: 20px; height: 20px; }
+.av-icons button.on { color: #fff; background: var(--pink); border-color: var(--pink); }
+@media (max-width: 640px) { .av-body { grid-template-columns: minmax(0, 1fr); } .av-photo img, .av-photo > span { max-width: 260px; } }

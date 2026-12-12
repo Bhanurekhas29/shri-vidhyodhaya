@@ -1,0 +1,27 @@
+/* Courses - programme switcher */
+.csw { max-width: 1440px; margin: 0 auto; padding: 56px 24px 36px; text-align: center; }
+.csw-head { display: flex; flex-direction: column; align-items: center; gap: 16px; opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.csw.in .csw-head { opacity: 1; transform: none; }
+.csw-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 20px; font: 700 0.78rem var(--font-label); letter-spacing: 0.07em; text-transform: uppercase; color: var(--purple); background: #efe9fb; border: 1px solid #e1d6f7; border-radius: 99px; }
+.csw-pill svg { width: 14px; height: 14px; color: #f2a02a; }
+.csw-head .csw-title { display: block; margin: 0; font-weight: 700; font-family: var(--font-heading, inherit); font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.15; color: var(--navy); }
+.csw-head .csw-title em { font-style: normal; color: var(--pink); }
+.csw-text { max-width: 640px; margin: 0; color: #5b6478; line-height: 1.7; }
+
+.csw-tabs { display: inline-flex; gap: 6px; max-width: 100%; margin-top: 30px; padding: 7px; background: #fff; border: 1px solid #ece8f3; border-radius: 99px; box-shadow: 0 10px 28px rgba(28, 44, 75, 0.08); opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s; }
+.csw.in .csw-tabs { opacity: 1; transform: none; }
+.csw-tabs a { display: inline-block; text-decoration: none; padding: 12px 30px; font: 600 0.98rem var(--font-label); color: var(--navy); background: transparent; border: 0; border-radius: 99px; cursor: pointer; white-space: nowrap; transition: background 0.3s, color 0.3s, transform 0.25s, box-shadow 0.3s; }
+.csw-tabs a:hover { color: var(--pink); }
+.csw-tabs a.on { color: #fff; background: var(--pink); box-shadow: 0 8px 18px rgba(232, 48, 122, 0.35); animation: csw-pop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.csw-tabs a:focus-visible { outline: 3px solid #b9a3ec; outline-offset: 2px; }
+@keyframes csw-pop { 0% { transform: scale(0.88); } 100% { transform: scale(1); } }
+
+@media (max-width: 600px) {
+  .csw { padding: 40px 16px 24px; }
+  .csw-tabs { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border-radius: 26px; }
+  .csw-tabs a { padding: 12px 10px; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .csw-head, .csw-tabs { opacity: 1; transform: none; transition: none; }
+  .csw-tabs button.on { animation: none; }
+}

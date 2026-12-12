@@ -1,0 +1,35 @@
+/* Brand fonts and colours (from the Font & Colour System file) */
+:root {
+  /* Fonts */
+  --font-heading: 'Poppins', 'Noto Sans Tamil', sans-serif;
+  --font-body: 'DM Sans', 'Noto Sans Tamil', sans-serif;
+  --font-label: 'Manrope', 'Noto Sans Tamil', sans-serif;
+
+  /* Brand colours */
+  --navy: #1c2c4b;
+  --pink: #e8307a;
+  --orange: #d87848;
+  --yellow: #f4c84a;
+  --green: #60a848;
+  --teal: #288f88;
+  --cyan: #40b8c2;
+  --purple: #7950c7;
+
+  /* Backgrounds */
+  --bg-white: #ffffff;
+  --bg-sage: #f6faf4;
+  --bg-cream: #fffaf0;
+  --bg-ivory: #fffbf5;
+  --bg-peach: #fff2e6;
+  --bg-pink: #fff4f8;
+  --bg-yellow: #fefce8;
+  --bg-green: #f0fdf4;
+  --bg-blue: #eef6ff;
+  --bg-beige: #faf7ef;
+  --bg-orange: #fff9f2;
+
+  /* Text and borders */
+  --text-primary: #273247;
+  --text-secondary: #687386;
+  --border: #e8eaf0;
+}

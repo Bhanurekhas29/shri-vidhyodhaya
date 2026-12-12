@@ -1,0 +1,11 @@
+/* Video source field (upload or social link) */
+.vsrc { display: grid; gap: 8px; }
+.vsrc-tabs { display: inline-flex; width: fit-content; padding: 4px; background: #f1eef9; border-radius: 99px; }
+.vsrc-tabs button { padding: 8px 18px; font: 700 0.85rem var(--font-body, inherit); color: #5a4a8a; cursor: pointer; background: transparent; border: 0; border-radius: 99px; transition: background 0.2s, color 0.2s; }
+.vsrc-tabs button.on { color: #fff; background: #7950c7; box-shadow: 0 4px 10px rgba(121, 80, 199, 0.3); }
+.vsrc-box { display: grid; gap: 10px; }
+.vsrc-file { display: grid; gap: 8px; justify-items: start; }
+.vsrc-file video { width: 100%; max-width: 360px; border-radius: 10px; background: #000; }
+.vsrc-up { width: fit-content; color: #fff; background: #e8307a; border-color: #e8307a; }
+.vsrc-up:hover:not(:disabled) { background: #c92368; }
+.vsrc-rule { line-height: 1.5; }

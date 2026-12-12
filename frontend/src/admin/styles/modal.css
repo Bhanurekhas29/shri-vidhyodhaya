@@ -1,0 +1,37 @@
+/* Form pop-up (change password, users) */
+.mdl-bg { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; overflow-y: auto; background: rgba(28, 44, 75, 0.55); animation: mdlFade 0.2s ease both; }
+.mdl { width: 100%; max-width: 440px; max-height: calc(100dvh - 32px); display: flex; flex-direction: column; background: #fff; border-radius: 20px; box-shadow: 0 24px 60px rgba(28, 44, 75, 0.35); animation: mdlPop 0.25s ease both; overflow: hidden; }
+.mdl > form { display: flex; flex-direction: column; min-height: 0; }
+.mdl-head { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--border); }
+.mdl-head h3 { margin: 0; flex: 1; font-family: var(--font-heading); font-size: 1.1rem; color: var(--navy); }
+.mdl-ico { display: grid; place-items: center; width: 38px; height: 38px; color: var(--pink); background: var(--bg-pink); border-radius: 12px; }
+.mdl-ico svg { width: 19px; height: 19px; }
+.mdl-body { display: grid; gap: 14px; padding: 20px; overflow-y: auto; }
+.mdl-body .auth-field { margin: 0; }
+.mdl-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--border); background: var(--bg-sage); }
+.mdl-foot .btn-sm:disabled { opacity: 0.6; cursor: default; }
+.mdl-hint { margin: 0; font-size: 0.82rem; color: var(--text-secondary); }
+.form-err { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px; font-size: 0.88rem; font-weight: 500; color: #b4123f; background: var(--bg-pink); border-radius: 10px; animation: mdlFade 0.2s ease both; }
+.form-err svg { width: 17px; height: 17px; flex-shrink: 0; }
+.mdl-done { justify-items: center; padding: 32px 20px; text-align: center; }
+.mdl-done h4 { margin: 0; font-family: var(--font-heading); color: var(--navy); }
+.mdl-done p { margin: 0; color: var(--text-secondary); }
+.mdl-ok { display: grid; place-items: center; width: 60px; height: 60px; color: #fff; background: linear-gradient(135deg, #1fa971, #138a5a); border-radius: 50%; animation: mdlPop 0.4s ease both; }
+.mdl-ok svg { width: 28px; height: 28px; }
+/* Logout confirm */
+.mdl.confirm { max-width: 400px; }
+.logout-body { justify-items: center; text-align: center; }
+.logout-body h3 { margin: 0; font-family: var(--font-heading); color: var(--navy); }
+.logout-body p { margin: 0; color: var(--text-secondary); }
+.mdl-ico.logout-ico { width: 54px; height: 54px; border-radius: 50%; }
+.mdl-foot .btn-sm:disabled { opacity: 0.6; cursor: default; }
+@keyframes mdlShake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+.mdl.shake { animation: mdlShake 0.4s ease; }
+@keyframes mdlFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mdlPop { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+@media (max-width: 520px) {
+  .mdl-bg { align-items: end; padding: 0; }
+  .mdl { max-width: none; max-height: 92dvh; border-radius: 20px 20px 0 0; }
+  .mdl-foot .btn-sm { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .mdl, .mdl-bg, .mdl-ok, .form-err { animation: none; } }

@@ -1,0 +1,31 @@
+/* About "STEM Powered School" */
+.sps { padding: clamp(56px, 7vw, 100px) clamp(16px, 4vw, 48px); background: #fff; }
+.sps-head { max-width: 780px; margin: 0 auto; text-align: center; }
+.sps-head > * { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.sps.in .sps-head > * { opacity: 1; transform: none; }
+.sps.in .sps-head > :nth-child(2) { transition-delay: 0.1s; }
+.sps.in .sps-head > :nth-child(3) { transition-delay: 0.2s; }
+.sps-pill { display: inline-flex; align-items: center; gap: 9px; max-width: 100%; margin: 0; padding: 9px 20px; font: 700 0.88rem var(--font-label); letter-spacing: 0.06em; text-transform: uppercase; color: #2f5fc4; background: #e4ecfb; border-radius: 99px; }
+.sps-pill svg { flex: none; width: 18px; height: 18px; }
+.sps h2 { margin: 16px 0 12px; font: 700 clamp(1.15rem, 2vw, 1.4rem)/1.3 var(--font-heading); color: var(--navy); }
+.sps-text { margin: 0; font-size: clamp(0.95rem, 1.3vw, 1.05rem); line-height: 1.7; color: #4b4f58; }
+
+.sps-grid { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); max-width: 1344px; margin: clamp(28px, 4vw, 48px) auto 0; }
+.sps-card { display: flex; flex-direction: column; padding: 16px 16px 24px; background: #fff3e6; border: 1px solid #f6e3d0; border-radius: 28px; opacity: 0; transform: translateY(36px); transition: opacity 0.7s ease var(--d), transform 0.7s ease var(--d), box-shadow 0.3s; }
+.sps.in .sps-card { opacity: 1; transform: none; }
+.sps.in .sps-card:hover { transform: translateY(-8px); box-shadow: 0 20px 34px rgba(216, 120, 72, 0.18); transition-delay: 0s; }
+.sps-ph { aspect-ratio: 1.15; overflow: hidden; background: #fbe3cc; border-radius: 20px; }
+.sps-ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.sps-card:hover .sps-ph img { transform: scale(1.07); }
+.sps-tag { align-self: flex-start; margin: 16px 4px 0; padding: 6px 12px; font: 700 0.68rem var(--font-label); letter-spacing: 0.05em; text-transform: uppercase; color: var(--tc); background: #fff; border-radius: 99px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 25%, transparent); }
+.sps-card h3 { margin: 12px 4px 8px; font: 700 1.1rem/1.3 var(--font-heading); color: var(--navy); }
+.sps-card p { margin: 0 4px; font-size: 0.94rem; line-height: 1.65; color: #4b4f58; }
+
+@media (max-width: 1100px) { .sps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  .sps-grid { grid-template-columns: 1fr; }
+  .sps-pill { font-size: 0.74rem; padding: 8px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sps-head > *, .sps-card { opacity: 1; transform: none; transition: none; }
+}

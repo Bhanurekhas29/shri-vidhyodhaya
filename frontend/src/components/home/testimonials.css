@@ -1,0 +1,58 @@
+/* Home: Parent Testimonials */
+.tst { position: relative; background: #fff9ef; padding: 80px 20px 90px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.tst.in { opacity: 1; transform: none; }
+.tst-cloud { position: absolute; top: 30px; left: 3%; width: 60px; height: 24px; border-radius: 30px; background: #fff; box-shadow: 18px -8px 0 -2px #fff; animation: tst-drift 9s ease-in-out infinite; }
+@keyframes tst-drift { 50% { transform: translateX(22px); } }
+.tst-heart { position: absolute; top: 56px; right: 4%; width: 24px; height: 22px; background: #f8a5cb; clip-path: path('M12 22C-6 9 4-4 12 5c8-9 18 4 0 17z'); animation: tst-beat 2s ease-in-out infinite; }
+@keyframes tst-beat { 50% { transform: scale(1.25); } }
+
+.tst-head { max-width: 820px; margin: 0 auto 50px; text-align: center; }
+.tst-label { display: inline-block; margin: 0 0 14px; padding: 9px 20px; border-radius: 999px; background: #f1eafd; border: 1.500px solid #e1d3f8; color: #7950c7; font: 700 .78rem/1 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.tst-head h2 { margin: 0 0 14px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.12; }
+.tst-head h2 em { font-style: normal; }
+.tst-head h2 .p { color: #7950c7; }
+.tst-head h2 .o { color: #f08a0c; }
+.tst-text { margin: 0; color: #4b5568; font-size: 1.08rem; line-height: 1.7; }
+
+.tst-wrap { max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 28px; align-items: stretch; }
+.tst-photo { min-height: 420px; overflow: hidden; border-radius: 44px 44px 24px 24px; background: #fff; box-shadow: 0 16px 36px rgba(121, 80, 199, .12); }
+.tst-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; animation: tst-fade .7s ease both; }
+@keyframes tst-fade { from { opacity: 0; transform: scale(1.04); } }
+.tst-card { position: relative; display: flex; flex-direction: column; padding: 38px 44px 32px; border-radius: 44px 44px 24px 24px; background: #fff; border: 1.500px solid #f1eafd; box-shadow: 0 16px 36px rgba(121, 80, 199, .08); }
+.tst-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.tst-kicker { color: #7950c7; font: 700 .8rem Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.tst-stars { display: inline-flex; gap: 2px; }
+.tst-stars span { width: 22px; height: 22px; color: #e3d9c8; }
+.tst-stars span.on { color: #f59e0b; }
+.tst-stars svg { width: 100%; height: 100%; }
+.tst-card h3 { margin: 0 0 10px; font-size: clamp(1.5rem, 3vw, 2rem); }
+.tst-q { color: #f08a0c; font: 700 4rem/1 Poppins, serif; height: 36px; }
+.tst-body { flex: 1; animation: tst-slide .5s ease both; }
+@keyframes tst-slide { from { opacity: 0; transform: translateX(20px); } }
+.tst-body blockquote { margin: 0 0 22px; color: #3e4960; font-size: 1.2rem; font-style: italic; line-height: 1.75; }
+.tst-name { margin: 0; font: 700 1.1rem Poppins, sans-serif; color: #1c2c4b; }
+.tst-role { margin: 4px 0 0; color: #6a7388; }
+.tst-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 26px; padding-top: 22px; border-top: 1px solid #f0eadf; }
+.tst-dots { display: flex; gap: 8px; }
+.tst-dots button { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; background: #e1d3f8; cursor: pointer; transition: width .25s, background .25s; }
+.tst-dots button.on { width: 28px; border-radius: 8px; background: #7950c7; }
+.tst-btns { display: flex; gap: 10px; }
+.tst-btns button { width: 52px; height: 52px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #7950c7; color: #fff; cursor: pointer; transition: transform .2s, background .2s; }
+.tst-btns button:hover { transform: scale(1.1); background: #6a3fb8; }
+.tst-btns svg { width: 22px; height: 22px; }
+
+@media (max-width: 860px) {
+  .tst-wrap { grid-template-columns: 1fr; }
+  .tst-photo { min-height: 0; aspect-ratio: 4 / 3.4; }
+  .tst-card { padding: 28px 24px 24px; }
+}
+@media (max-width: 520px) {
+  .tst { padding: 60px 14px 70px; }
+  .tst-top { flex-direction: column; align-items: flex-start; }
+  .tst-body blockquote { font-size: 1.08rem; }
+  .tst-btns button { width: 46px; height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tst { transition: none; }
+  .tst-cloud, .tst-heart, .tst-body, .tst-photo img { animation: none; }
+}

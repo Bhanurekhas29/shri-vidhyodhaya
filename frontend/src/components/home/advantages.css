@@ -1,0 +1,48 @@
+/* Home advantages */
+.adv { position: relative; padding: clamp(48px, 6vw, 80px) clamp(16px, 4vw, 48px); overflow: hidden; background: #fff; }
+.adv-head { position: relative; max-width: 900px; margin: 0 auto clamp(28px, 4vw, 48px); text-align: center; }
+.adv-label { display: inline-block; margin: 0 0 14px; padding: 9px 22px; font: 800 0.85rem var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple); background: #f4effd; border: 1px solid #e5dbfa; border-radius: 99px; }
+.adv h2 { margin: 0 0 14px; font: 700 clamp(1.9rem, 4.4vw, 3.4rem)/1.15 var(--font-heading); color: var(--navy); }
+.adv h2 em { font-style: normal; color: var(--pink); }
+.adv-sub { margin: 0; font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1.7; color: var(--text-primary); }
+.adv-head > * { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.adv-head > :nth-child(2) { transition-delay: 0.1s; }
+.adv-head > :nth-child(3) { transition-delay: 0.2s; }
+.adv.in .adv-head > * { opacity: 1; transform: none; }
+
+.adv-deco { position: absolute; pointer-events: none; animation: advFloat 6s ease-in-out infinite; }
+.adv-deco.d1 { top: 60px; left: 12%; width: 26px; height: 26px; background: var(--yellow); clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 36%); }
+.adv-deco.d2 { top: 110px; left: 8%; width: 36px; height: 36px; background: var(--yellow); clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 36%); animation-delay: 1.5s; }
+.adv-deco.d3 { top: 36px; left: 30%; width: 20px; height: 20px; border: 4px solid #5fd6b0; border-radius: 50%; animation-delay: 0.8s; }
+.adv-deco.d4 { top: 24px; right: 6%; width: 30px; height: 30px; background: #f4a3c8; border-radius: 50% 50% 50% 8%; transform: rotate(20deg); animation-delay: 2.2s; }
+@keyframes advFloat { 50% { transform: translateY(-12px) rotate(12deg); } }
+
+.adv-grid { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; width: 100%; max-width: 1344px; margin: 0 auto; }
+.adv-card { position: relative; display: flex; flex-direction: column; align-items: center; padding: 22px 22px 28px; text-align: center; color: #fff; background: var(--c); border-radius: 36px; box-shadow: 0 14px 30px rgba(28, 44, 75, 0.12); opacity: 0; transform: translateY(34px); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s; transition-delay: calc(var(--i) * 110ms); }
+.adv.in .adv-card { opacity: 1; transform: none; }
+.adv.in .adv-card:hover { transform: translateY(-10px); box-shadow: 0 24px 44px rgba(28, 44, 75, 0.2); transition-delay: 0s; }
+.adv-card.yellow { color: var(--navy); }
+
+.adv-pic { width: 100%; aspect-ratio: 1.3 / 1; overflow: hidden; background: rgba(255, 255, 255, 0.25); border: 4px solid #fff; border-radius: 50% 50% 46% 46% / 56% 56% 36% 36%; }
+.adv-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.adv-card:hover .adv-pic img { transform: scale(1.1); }
+.adv-ico { display: grid; place-items: center; width: 56px; height: 56px; margin: -28px 0 14px; color: var(--c); background: #fff; border-radius: 50%; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14); transition: transform 0.4s; }
+.adv-card.yellow .adv-ico { color: #c98d00; }
+.adv-ico svg { width: 26px; height: 26px; }
+.adv-card:hover .adv-ico { transform: rotate(-10deg) scale(1.12); }
+.adv-card h3 { margin: 0 0 10px; font: 700 clamp(1.25rem, 2vw, 1.55rem)/1.25 var(--font-heading); color: inherit; }
+.adv-card p { flex: 1 0 auto; margin: 0 0 22px; font-size: 0.98rem; line-height: 1.7; opacity: 0.95; }
+.adv-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding: 12px 26px; font: 700 0.95rem var(--font-body); color: var(--c); background: #fff; border-radius: 99px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12); transition: transform 0.25s, box-shadow 0.25s; }
+.adv-card.yellow .adv-btn { color: #b87f00; }
+.adv-btn svg { width: 16px; height: 16px; transition: transform 0.25s; }
+.adv-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 20px rgba(0, 0, 0, 0.18); }
+.adv-btn:hover svg { transform: translateX(4px); }
+
+@media (max-width: 640px) {
+  .adv-card { border-radius: 28px; }
+  .adv-deco.d1, .adv-deco.d2 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adv-deco { animation: none; }
+  .adv-head > *, .adv-card { opacity: 1; transform: none; transition: none; }
+}

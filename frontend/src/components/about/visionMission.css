@@ -1,0 +1,18 @@
+/* About "Our Vision / Our Mission" */
+.vsm { padding: 28px 0 clamp(48px, 6vw, 84px); background: #faf5ee; }
+.vsm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 32px); max-width: 1344px; width: calc(100% - clamp(32px, 8vw, 96px)); margin: 0 auto; }
+.vsm-card { position: relative; overflow: hidden; padding: clamp(26px, 3.4vw, 40px); background: #fff; border: 1px solid #f0e8dc; border-radius: 32px; box-shadow: 0 16px 36px rgba(28, 44, 75, 0.07); opacity: 0; transform: translateY(34px); transition: opacity 0.7s ease var(--d), transform 0.7s ease var(--d), box-shadow 0.3s; }
+.vsm.in .vsm-card { opacity: 1; transform: none; }
+.vsm.in .vsm-card:hover { transform: translateY(-8px); box-shadow: 0 26px 46px rgba(28, 44, 75, 0.13); transition-delay: 0s; }
+.vsm-card::after { content: ''; position: absolute; right: -50px; top: -50px; width: 170px; height: 170px; background: var(--tc); opacity: 0.1; border-radius: 50%; transition: transform 0.5s ease; }
+.vsm-card:hover::after { transform: scale(1.4); }
+.vsm-card.vision { --tc: #f2a02a; --tb: #fff3d6; }
+.vsm-card.mission { --tc: var(--pink); --tb: #fde4ee; }
+.vsm-ic { position: relative; z-index: 1; display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 20px; color: var(--tc); background: var(--tb); border-radius: 18px; transition: transform 0.4s ease; }
+.vsm-ic svg { width: 30px; height: 30px; }
+.vsm-card:hover .vsm-ic { transform: rotate(-8deg) scale(1.1); }
+.vsm-card h3 { position: relative; z-index: 1; margin: 0 0 10px; font: 700 clamp(1.4rem, 2.4vw, 1.8rem) var(--font-heading); color: var(--navy); }
+.vsm-card p { position: relative; z-index: 1; margin: 0; line-height: 1.75; color: #4b4f58; }
+
+@media (max-width: 760px) { .vsm-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .vsm-card { opacity: 1; transform: none; transition: none; } }

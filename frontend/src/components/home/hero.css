@@ -1,0 +1,69 @@
+/* Home hero */
+.hero-skeleton { min-height: 70vh; background: var(--navy); }
+.hero { position: relative; display: flex; align-items: center; min-height: clamp(560px, 82vh, 760px); padding: 72px 0 clamp(96px, 11vw, 150px); overflow: hidden; color: #fff; background: var(--navy); }
+.hero-bg, .hero-shade { position: absolute; inset: 0; }
+.hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity 1.4s ease; }
+.hero-bg img.on { opacity: 1; animation: heroZoom 9s ease-out forwards; }
+@keyframes heroZoom { from { transform: scale(1.04); } to { transform: scale(1.14); } }
+.hero-shade { background: linear-gradient(90deg, rgba(20, 30, 52, 0.88) 0%, rgba(20, 30, 52, 0.66) 48%, rgba(20, 30, 52, 0.28) 100%); }
+
+.hero-star { position: absolute; width: 22px; height: 22px; background: var(--yellow); clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 36%); opacity: 0.85; animation: heroTwinkle 3.5s ease-in-out infinite; }
+.hero-star.s1 { top: 9%; left: 3%; }
+.hero-star.s2 { top: 14%; right: 6%; width: 26px; height: 26px; background: var(--cyan); animation-delay: 1.2s; }
+.hero-star.s3 { bottom: 12%; right: 12%; width: 16px; height: 16px; animation-delay: 2.2s; }
+@keyframes heroTwinkle { 50% { transform: scale(1.35) rotate(18deg); opacity: 0.45; } }
+
+.hero-inner { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+.hero-inner > * { max-width: 760px; animation: heroUp 0.8s ease both; animation-delay: calc(var(--d, 0) * 130ms + 150ms); }
+@keyframes heroUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+.hero-badge, .hero-motto { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 10px 18px; font: 700 0.82rem var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 99px; backdrop-filter: blur(6px); }
+.hero-badge svg, .hero-motto svg { width: 20px; height: 20px; color: var(--yellow); }
+.hero-badge i, .hero-motto i { width: 8px; height: 8px; background: var(--yellow); border-radius: 50%; animation: heroTwinkle 2s ease-in-out infinite; }
+.hero-motto { margin-top: 26px; font-size: 0.9rem; }
+.hero-motto b { color: var(--yellow); }
+.hero h1 { margin: 18px 0 18px; color: #fff; font: 700 clamp(1.6rem, 3.5vw, 2.7rem)/1.18 var(--font-heading); letter-spacing: -0.01em; text-shadow: 0 3px 18px rgba(0, 0, 0, 0.3); }
+.hero-inner > h1 { max-width: 1000px; }
+.hero-line { display: block; }
+.hero h1 em { font-style: normal; color: var(--yellow); }
+.hero-text { margin: 0; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.75; color: rgba(255, 255, 255, 0.92); }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.hero-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; font: 700 1.02rem var(--font-body); color: #fff; border-radius: 99px; transition: transform 0.25s, box-shadow 0.25s, background 0.25s; }
+.hero-btn svg { width: 20px; height: 20px; transition: transform 0.25s; }
+.hero-btn.main { background: var(--pink); box-shadow: 0 10px 24px rgba(232, 48, 122, 0.45); }
+.hero-btn.glass { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.4); backdrop-filter: blur(6px); }
+.hero-btn:hover { transform: translateY(-4px); }
+.hero-btn.main:hover { box-shadow: 0 16px 30px rgba(232, 48, 122, 0.55); }
+.hero-btn.main:hover svg { transform: translateX(5px); }
+.hero-btn.glass:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* Feature chips with glowing (neon) icons */
+.hero-chips { display: flex; flex-wrap: wrap; gap: 14px; max-width: 900px !important; margin: 38px 0 0; padding: 0; list-style: none; }
+.hero-chips li { display: inline-flex; align-items: center; gap: 12px; padding: 9px 22px 9px 10px; font: 600 1rem var(--font-body); color: #fff; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 99px; backdrop-filter: blur(8px); animation: heroUp 0.8s ease both; animation-delay: calc(var(--d, 0) * 130ms + 150ms); transition: transform 0.3s, background 0.3s, box-shadow 0.3s; }
+.hero-chips li:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.2); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25); }
+.hero-chips i { display: grid; place-items: center; flex: none; width: 38px; height: 38px; color: var(--nc); background: rgba(10, 16, 30, 0.45); border: 1.5px solid rgba(255, 255, 255, 0.35); border-radius: 50%; }
+.hero-chips i svg { width: 20px; height: 20px; filter: drop-shadow(0 0 3px var(--nc)) drop-shadow(0 0 8px var(--nc)); animation: heroNeon 2.4s ease-in-out infinite alternate; animation-delay: calc(var(--d, 0) * 300ms); }
+@keyframes heroNeon { to { filter: drop-shadow(0 0 5px var(--nc)) drop-shadow(0 0 14px var(--nc)) drop-shadow(0 0 22px var(--nc)); } }
+
+/* Wave at the bottom: two layers slowly drifting sideways */
+.hero-wave { position: absolute; left: 0; bottom: -1px; width: 200%; height: clamp(46px, 6.5vw, 96px); pointer-events: none; animation: heroWave 22s linear infinite; }
+.hero-wave .w1 { fill: rgba(255, 255, 255, 0.45); }
+.hero-wave .w2 { fill: #fff; }
+@keyframes heroWave { to { transform: translateX(-50%); } }
+
+@media (max-width: 760px) {
+  .hero-chips { gap: 10px; margin-top: 28px; }
+  .hero-chips li { padding: 7px 16px 7px 8px; font-size: 0.88rem; gap: 10px; }
+  .hero-chips i { width: 32px; height: 32px; }
+  .hero-chips i svg { width: 17px; height: 17px; }
+  .hero-star.s3 { display: none; }
+  .hero { min-height: 0; padding: 56px 0 84px; }
+  .hero-shade { background: linear-gradient(180deg, rgba(20, 30, 52, 0.7) 0%, rgba(20, 30, 52, 0.82) 100%); }
+  .hero-badge, .hero-motto { font-size: 0.72rem; padding: 8px 14px; }
+  .hero-btn { padding: 14px 24px; font-size: 0.95rem; }
+  .hero-btns { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg img.on, .hero-star, .hero-badge i, .hero-motto i, .hero-inner > *, .hero-chips li, .hero-chips i svg, .hero-wave { animation: none; }
+  .hero-bg img { transition: none; }
+}

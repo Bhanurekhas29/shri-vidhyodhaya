@@ -1,0 +1,35 @@
+/* Courses: one class, sections as cards */
+.cc-view { display: inline-block; margin-top: 8px; font-size: 0.85rem; font-weight: 600; color: var(--purple); text-decoration: none; }
+.cc-list { display: flex; flex-direction: column; gap: 10px; max-width: 980px; }
+.cc-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: box-shadow 0.25s, border-color 0.25s; }
+.cc-card.open { border-color: var(--purple); box-shadow: 0 10px 28px rgba(28, 44, 75, 0.08); }
+.cc-hd { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; }
+.cc-hd:hover { background: #faf9fd; }
+.cc-hd:focus-visible { outline: 2px solid var(--purple); outline-offset: -2px; }
+.cc-num { flex: none; display: grid; place-items: center; width: 26px; height: 26px; font-size: 0.78rem; font-weight: 700; color: #5b6478; background: #f1f4f2; border-radius: 50%; }
+.cc-th { flex: none; width: 56px; height: 40px; background: #e6ebf3 center / cover no-repeat; border-radius: 8px; }
+.cc-ti { flex: 1; min-width: 0; }
+.cc-ti b { display: block; font-size: 0.95rem; color: var(--navy); }
+.cc-ti small { display: block; overflow: hidden; font-size: 0.8rem; color: #5b6478; text-overflow: ellipsis; white-space: nowrap; }
+.cc-bd { flex: none; padding: 3px 11px; font-size: 0.72rem; font-weight: 700; border-radius: 99px; }
+.cc-bd.ok { color: #1f7a45; background: #e2f6e8; }
+.cc-bd.off { color: #8a5a07; background: #fdf0d2; }
+.cc-sw { flex: none; display: inline-flex; }
+.cc-add { display: flex; align-items: center; gap: 12px; padding: 11px 16px; color: #5b6478; background: transparent; border: 1px dashed #c9d0dc; border-radius: 16px; }
+.cc-addt { flex: 1; font-size: 0.9rem; }
+.cc-addt small { color: #8a93a6; }
+.cc-body { padding: 4px 18px 20px; border-top: 1px solid var(--border); }
+.cc-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 6px; font-size: 0.85rem; color: #5b6478; }
+.cc-copy select { padding: 6px 10px; font: inherit; border: 1px solid var(--border); border-radius: 10px; }
+@media (max-width: 640px) {
+  .cc-hd { flex-wrap: wrap; }
+  .cc-th { display: none; }
+  .cc-body { padding: 4px 10px 16px; }
+}
+/* Let the embedded forms shrink to the card on narrow screens */
+.cc-body .set-stack, .cc-body .set-card, .cc-body form { min-width: 0; max-width: 100%; }
+.cc-body .set-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
+.cc-body .set-card > * { min-width: 0; }
+.cc-body .set-card :where(div, ul, li) { min-width: 0; }
+.cc-body .av-card, .cc-body .av-top { max-width: 100%; }
+@media (max-width: 640px) { .cc-body .av-top { flex-wrap: wrap; } }

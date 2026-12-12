@@ -1,0 +1,31 @@
+/* Home: Frequently Asked Questions */
+.faq { background: #f6faf5; padding: 80px 20px 90px; opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.faq.in { opacity: 1; transform: none; }
+.faq-head { max-width: 760px; margin: 0 auto 40px; text-align: center; }
+.faq-label { display: inline-block; margin: 0 0 14px; padding: 9px 20px; border-radius: 999px; background: #fff; border: 1.500px solid #cfe9d6; color: #2f8a4f; font: 700 .78rem/1 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.faq-head h2 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; }
+.faq-text { margin: 0; color: #3e4960; font-size: 1.08rem; line-height: 1.7; }
+.faq-list { max-width: 860px; margin: 0 auto; display: grid; gap: 14px; }
+.faq-item { background: #fff; border: 2px solid #dcefe1; border-radius: 20px; box-shadow: 0 6px 18px rgba(40, 110, 70, .06); transition: border-color .25s, box-shadow .25s; }
+.faq-item.on { border-color: #7fcf9a; box-shadow: 0 12px 28px rgba(40, 140, 80, .14); }
+.faq-item h3 { margin: 0; font: inherit; }
+.faq-item button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; background: none; border: 0; cursor: pointer; text-align: left; color: #1c2c4b; font: 600 1.08rem/1.4 Poppins, sans-serif; }
+.faq-item button:focus-visible { outline: 3px solid #2f8a4f; outline-offset: -3px; border-radius: 18px; }
+.faq-item svg { flex: none; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: #e4f6e9; color: #2f8a4f; transition: transform .3s, background .3s; }
+.faq-item.on svg { transform: rotate(45deg); background: #2f8a4f; color: #fff; }
+.faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.faq-item.on .faq-a { grid-template-rows: 1fr; }
+.faq-a p { overflow: hidden; margin: 0; padding: 0 22px; color: #4b5568; line-height: 1.7; }
+.faq-item.on .faq-a p { padding-bottom: 20px; }
+/* Brand navy version (Home and the class pages) */
+.faq.navy { background: #1c2c4b; }
+.faq.navy .faq-label { background: rgba(244, 200, 74, .14); border-color: rgba(244, 200, 74, .5); color: #f4c84a; }
+.faq.navy .faq-head h2 { color: #fff; }
+.faq.navy .faq-text { color: #d6dcea; }
+.faq.navy .faq-item { border-color: transparent; box-shadow: 0 8px 22px rgba(5, 12, 30, .3); }
+.faq.navy .faq-item.on { border-color: #f4c84a; box-shadow: 0 12px 28px rgba(5, 12, 30, .45); }
+.faq.navy .faq-item button:focus-visible { outline-color: #1c2c4b; }
+.faq.navy .faq-item svg { background: #e8ecf5; color: #1c2c4b; }
+.faq.navy .faq-item.on svg { background: #1c2c4b; color: #fff; }
+@media (max-width: 600px) { .faq { padding: 60px 16px 70px; } .faq-item button { padding: 15px 16px; font-size: 1rem; } .faq-a p { padding: 0 16px; } .faq-item.on .faq-a p { padding-bottom: 16px; } }
+@media (prefers-reduced-motion: reduce) { .faq, .faq-a, .faq-item svg { transition: none; } }

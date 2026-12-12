@@ -1,0 +1,34 @@
+/* Extra motion for small objects and cards on the Home page */
+.acd-squiggle { animation: hmWave 5s ease-in-out infinite; }
+.stm-dot { animation: hmPulse 2.8s ease-in-out infinite; }
+.stm-dot.d2 { animation-delay: 0.9s; }
+.stm-dot.d3 { animation-delay: 1.8s; }
+.stm-bot { animation: hmBob 3.4s ease-in-out infinite; }
+.chp-curl { animation: hmWave 4.5s ease-in-out infinite; }
+.jy-wreath { animation: hmBreath 7s ease-in-out infinite; transform-origin: center; }
+
+/* Cards that had no hover yet */
+.tst-card, .admo-pic { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.tst-card:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(121, 80, 199, 0.16); }
+.admo-pic:hover { transform: translateY(-6px) rotate(0.6deg); }
+
+@keyframes hmWave { 50% { transform: translateX(10px) scaleY(1.25); } }
+@keyframes hmPulse { 50% { transform: scale(1.6); opacity: 0.55; } }
+@keyframes hmBob { 50% { transform: translateY(-8px) rotate(5deg); } }
+@keyframes hmSway { 50% { transform: rotate(8deg) translateY(-4px); } }
+@keyframes hmBreath { 50% { transform: scale(1.015) rotate(0.6deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .acd-squiggle, .stm-dot, .stm-bot, .chp-curl, .jy-wreath { animation: none; }
+}
+
+/* Play buttons pulse softly so visitors notice them */
+.lfe-play, .vdo-play { animation: hmRing 2.4s ease-out infinite; }
+@keyframes hmRing { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); } 70%, 100% { box-shadow: 0 0 0 22px rgba(255, 255, 255, 0); } }
+@media (prefers-reduced-motion: reduce) { .lfe-play, .vdo-play { animation: none; } }
+
+/* Photos zoom in on hover (uses the separate `scale` property so other animations keep working) */
+.acd-pic, .adv-pic, .chp-ph, .stm-ph, .admo-blob, .an-photo, .lfe-th, .lfe-screen, .tst-photo, .nws-card { overflow: hidden; }
+.acd-pic img, .adv-pic img, .chp-ph img, .stm-ph img, .admo-blob img, .an-photo img, .lfe-th img, .lfe-screen img, .tst-photo img, .nws-card > img, .nws-card > div > img {
+  transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.acd-pic:hover img, .adv-pic:hover img, .chp-ph:hover img, .stm-ph:hover img, .admo-blob:hover img, .an-photo:hover img, .lfe-th:hover img, .lfe-screen:hover img, .tst-photo:hover img, .nws-card:hover > img, .nws-card:hover > div > img { scale: 1.1; }
+@media (prefers-reduced-motion: reduce) { .acd-pic img, .adv-pic img, .chp-ph img, .stm-ph img, .admo-blob img, .an-photo img, .lfe-th img, .lfe-screen img, .tst-photo img, .nws-card img { transition: none; scale: none !important; } }

@@ -1,0 +1,8 @@
+/* Placeholder page */
+.ph-card { display: grid; justify-items: center; gap: 6px; padding: 56px 20px; text-align: center; background: #fff; border: 1.5px dashed var(--border); border-radius: 18px; animation: fadeUp 0.5s ease backwards; }
+.ph-ico { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 8px; color: var(--pink); background: var(--bg-pink); border-radius: 50%; animation: phFloat 3s ease-in-out infinite; }
+.ph-ico svg { width: 28px; height: 28px; }
+.ph-card h3 { margin: 0; font-family: var(--font-heading); color: var(--navy); }
+.ph-card p { margin: 0; color: var(--text-secondary); }
+@keyframes phFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .ph-ico, .ph-card { animation: none; } }

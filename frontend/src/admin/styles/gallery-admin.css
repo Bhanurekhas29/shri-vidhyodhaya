@@ -1,0 +1,40 @@
+/* Admin - Gallery rows */
+.gla-rows { display: grid; gap: 10px; }
+.gla-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px; background: #fff; border: 1px solid var(--border, #e5e7ef); border-radius: 14px; }
+.gla-row.off { opacity: 0.6; }
+.gla-row .fld { margin: 0; }
+.gla-act { display: flex; gap: 6px; }
+.gla-act button { display: grid; place-items: center; width: 34px; height: 34px; color: inherit; background: #f4f5fa; border: 0; border-radius: 10px; cursor: pointer; }
+.gla-act button:disabled { opacity: 0.35; cursor: not-allowed; }
+.gla-act button.del:hover:not(:disabled) { color: #fff; background: #d9344f; }
+.gla-act svg { width: 16px; height: 16px; }
+.gla-num { display: grid; place-items: center; width: 30px; height: 30px; font-weight: 700; font-size: 0.8rem; color: #fff; background: var(--purple, #7950c7); border-radius: 50%; }
+.gla-photo { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; }
+.gla-photo img { display: block; width: 96px; height: 72px; object-fit: cover; border-radius: 10px; }
+.gla-fields { display: grid; grid-template-columns: 1fr 1.6fr 1.2fr; gap: 10px; }
+.gla-wide { grid-column: 1 / -1; }
+.gla-sw { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; white-space: nowrap; }
+.gla-cat { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; }
+.gla-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.gla-head > div { flex: 1 1 360px; min-width: 0; }
+.gla-head .fs-add { flex: none; }
+.gla-count { margin: 0 0 10px; font-size: 0.85rem; color: #5b6478; }
+@media (max-width: 900px) {
+  .gla-photo { grid-template-columns: 80px minmax(0, 1fr); }
+  .gla-photo img { width: 80px; height: 60px; }
+  .gla-photo .gla-act { grid-column: 1 / -1; justify-content: flex-end; }
+  .gla-fields { grid-template-columns: 1fr; }
+  .gla-cat { grid-template-columns: auto minmax(0, 1fr); }
+  .gla-cat .gla-sw, .gla-cat .gla-act { grid-column: 2; }
+}
+/* "Add photos": filled pink so it stands out */
+.fs-add.gla-add { color: #fff; background: var(--pink); border: 1.5px solid var(--pink); box-shadow: 0 6px 14px rgba(232, 48, 122, 0.25); transition: background 0.2s, transform 0.2s; }
+.fs-add.gla-add:hover { background: #cf2368; border-color: #cf2368; transform: translateY(-1px); }
+.gla-flags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+
+.gla-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 14px 0; font-size: 0.85rem; color: #5b6478; }
+.gla-pager div { display: flex; flex-wrap: wrap; gap: 6px; }
+.gla-pager button { min-width: 36px; padding: 7px 12px; font: 600 0.85rem var(--font-body); color: var(--navy); background: #fff; border: 1px solid #dfe3ea; border-radius: 10px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.gla-pager button:hover:not(:disabled) { background: #f3f4f8; }
+.gla-pager button.on { color: #fff; background: var(--pink); border-color: var(--pink); }
+.gla-pager button:disabled { opacity: 0.45; cursor: default; }

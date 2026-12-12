@@ -1,0 +1,20 @@
+/* Photo effects (About + Courses). Uses the separate `scale` and `filter` properties so other animations keep working. */
+.cel-ph, .grw-ph, .ldr-pic, .soc-reel, .vdo-main, .vdo-th, .cac-ph, .ccu-ph, .sps-ph, .prp-frame, .chr-frame, .clt-frame, .cml-frame, .sty-photo { overflow: hidden; }
+.cel-ph img, .grw-ph img, .ldr-pic img, .soc-reel img, .vdo-main img, .vdo-th img, .cac-ph img, .ccu-ph img, .sps-ph img, .prp-frame img, .chr-frame img, .clt-frame img, .cml-frame img { transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.3, 1), filter 0.5s ease; }
+/* Hover: photo zooms in and the colours pop a little */
+.cel-ph:hover img, .grw-ph:hover img, .ldr-pic:hover img, .soc-reel:hover img, .vdo-main:hover img, .vdo-th:hover img, .cac-ph:hover img, .ccu-ph:hover img, .sps-ph:hover img, .prp-frame:hover img, .chr-frame:hover img, .clt-frame:hover img, .cml-frame:hover img { scale: 1.1; filter: saturate(1.18) contrast(1.04); }
+
+/* Scroll: when a section comes into view its photos wipe in from the top while settling from a slight zoom */
+.in .cel-ph img, .in .grw-ph img, .in .ldr-pic img, .in .soc-reel img, .in .vdo-main img, .in .vdo-th img, .in .cac-ph img, .in .ccu-ph img, .in .sps-ph img, .in .prp-frame img, .in .chr-frame img, .in .clt-frame img, .in .cml-frame img, .in .sty-photo img {
+  animation: pmWipe 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards; }
+@keyframes pmWipe { from { clip-path: inset(0 0 100% 0); scale: 1.22; } to { clip-path: inset(0 0 0 0); scale: 1; } }
+
+/* Hover: small icons on cards give a quick wiggle */
+.loc-card:hover .loc-ic, .ccu-card:hover .ccu-ic, .cml-list li:hover .cml-no { animation: pmWiggle 0.7s ease; }
+@keyframes pmWiggle { 20% { transform: rotate(-14deg) scale(1.18); } 45% { transform: rotate(10deg) scale(1.12); } 70% { transform: rotate(-5deg) scale(1.05); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cel-ph img, .grw-ph img, .ldr-pic img, .soc-reel img, .vdo-main img, .vdo-th img, .cac-ph img, .ccu-ph img, .sps-ph img, .prp-frame img, .chr-frame img, .clt-frame img, .cml-frame img { transition: none; scale: none !important; filter: none !important; }
+  .in .cel-ph img, .in .grw-ph img, .in .ldr-pic img, .in .soc-reel img, .in .vdo-main img, .in .vdo-th img, .in .cac-ph img, .in .ccu-ph img, .in .sps-ph img, .in .prp-frame img, .in .chr-frame img, .in .clt-frame img, .in .cml-frame img, .in .sty-photo img { animation: none; }
+  .loc-card:hover .loc-ic, .ccu-card:hover .ccu-ic, .cml-list li:hover .cml-no { animation: none; }
+}

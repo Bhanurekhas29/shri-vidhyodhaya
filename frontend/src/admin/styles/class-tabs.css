@@ -1,0 +1,6 @@
+/* Class chooser (Courses admin pages) */
+.cls-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; padding: 10px 14px; background: #fff; border: 1px solid var(--border); border-radius: 16px; }
+.cls-lbl { margin-right: 6px; font-weight: 600; font-size: 0.85rem; color: var(--text-secondary); }
+.cls-tabs button { padding: 8px 18px; font: 600 0.9rem inherit; font-family: inherit; color: var(--navy); background: #f1f4f2; border: 1.5px solid transparent; border-radius: 99px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.cls-tabs button:hover { background: #e6ebe8; }
+.cls-tabs button.on { color: #fff; background: var(--pink); }

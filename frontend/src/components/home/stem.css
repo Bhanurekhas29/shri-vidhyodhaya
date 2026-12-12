@@ -1,0 +1,115 @@
+/* Home: STEM Powered School */
+.stm { position: relative; background: #fffdf9; padding: 72px 20px 80px; overflow: hidden; }
+.stm > * { position: relative; z-index: 1; }
+.stm-dot { position: absolute; border-radius: 50%; z-index: 0 !important; }
+.stm-dot.d1 { width: 14px; height: 14px; background: #f4c84a; top: 60px; left: 8%; }
+.stm-dot.d2 { width: 10px; height: 10px; background: #e8307a; top: 140px; right: 12%; }
+.stm-dot.d3 { width: 12px; height: 12px; background: #60a848; top: 320px; left: 4%; }
+.stm-bot { position: absolute; top: 56px; right: 7%; width: 54px; height: 54px; color: #2bb3a4; opacity: .35; z-index: 0 !important; }
+.stm-bot svg { width: 100%; height: 100%; }
+
+.stm-head { max-width: 760px; margin: 0 auto 36px; text-align: center; }
+.stm-label { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 7px 16px; border-radius: 999px; background: #dff6f2; color: #14867a; font: 700 .78rem/1 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.stm-label svg { width: 18px; height: 18px; }
+.stm-head h2 { margin: 0 0 10px; font-size: clamp(1.8rem, 4.4vw, 2.9rem); line-height: 1.15; }
+.stm-head h2 em { font-style: normal; color: #f08a0c; }
+.stm-tag { margin: 0 0 14px; color: #f08a0c; font-weight: 700; font-size: 1.1rem; }
+.stm-text { margin: 0; color: #5b6479; line-height: 1.7; }
+
+/* Picture card */
+
+/* Four boxes */
+
+/* Programme cards */
+.stm-progs { max-width: 1100px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+.stm-card { --c: #f08a0c; --bg: linear-gradient(160deg, #fff7e0, #fff); display: flex; flex-direction: column; border-radius: 32px; border: 2px solid color-mix(in srgb, var(--c) 35%, #fff); background: var(--bg); padding: 22px; opacity: 0; transform: translateY(26px); transition: opacity .6s ease var(--d), transform .6s ease var(--d), box-shadow .25s; }
+.stm.in .stm-card { opacity: 1; transform: none; }
+.stm.in .stm-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px color-mix(in srgb, var(--c) 22%, transparent); }
+.stm-card.blue { --c: #2f7bd8; --bg: linear-gradient(160deg, #e8f2ff, #fff); }
+.stm-card.pink { --c: #e8307a; --bg: linear-gradient(160deg, #ffe9f1, #fff); }
+.stm-card.green { --c: #3a9a5b; --bg: linear-gradient(160deg, #e6f7ea, #fff); }
+.stm-card.purple { --c: #7950c7; --bg: linear-gradient(160deg, #efe8fb, #fff); }
+.stm-ph { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 28px 60px 28px 60px; background: #eee; }
+.stm-ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.stm-card:hover .stm-ph img { transform: scale(1.06); }
+.stm-pill { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: var(--c); color: #fff; font: 700 .78rem Manrope, sans-serif; }
+.stm-pill svg { width: 16px; height: 16px; }
+.stm-body { display: flex; flex-direction: column; flex: 1; padding: 18px 6px 0; }
+.stm-grade { align-self: flex-start; padding: 5px 12px; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); font: 700 .75rem Manrope, sans-serif; }
+.stm-body h3 { margin: 12px 0 8px; font-size: 1.5rem; }
+.stm-body p { margin: 0 0 18px; flex: 1; color: #5b6479; line-height: 1.65; }
+.stm-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px dashed color-mix(in srgb, var(--c) 40%, #fff); }
+.stm-feat { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; color: #1c2c4b; }
+.stm-feat svg { width: 20px; height: 20px; color: var(--c); flex: none; }
+.stm-go { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--c); text-decoration: none; white-space: nowrap; }
+.stm-go svg { width: 16px; height: 16px; transition: transform .2s; }
+.stm-go:hover svg { transform: translateX(4px); }
+
+@media (max-width: 800px) {
+  .stm-progs { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .stm { padding: 56px 16px 60px; }
+  .stm-bot { display: none; }
+  .stm-panel { border-radius: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stm-p, .stm-card, .stm-chips li { transition: none; animation: none !important; }
+}
+
+/* ---- STEM panel: matches the Figma card (art on top, four chips inside at the bottom) ---- */
+.stm-panel { position: relative; max-width: 1180px; margin: 0 auto; overflow: hidden; border: 2px solid #f6e8b0; border-radius: clamp(28px, 3.4vw, 46px); box-shadow: 0 16px 40px rgba(28, 44, 75, 0.08);
+  background: radial-gradient(circle at 4% 8%, #e8f1ff 0, transparent 38%), radial-gradient(circle at 42% 2%, #e6f8ea 0, transparent 36%), radial-gradient(circle at 98% 98%, #ffe7ee 0, transparent 40%), radial-gradient(circle at 80% 100%, #fff4cf 0, transparent 36%), #fffefb; }
+.stm-art { --k: 1; position: relative; aspect-ratio: 1.994 / 1; }
+.stm-p { position: absolute; height: auto; opacity: 0; transform: translateY(24px) scale(0.92); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.stm.in .stm-p { opacity: 1; transform: none; }
+/* Positions are percentages of the art area, taken from the Figma card */
+.stm-p.l { width: auto; }
+.stm-p.s { left: 5.5%; top: calc(10.5% * var(--k)); height: calc(63.3% * var(--k)); transition-delay: 0.05s; transform-origin: 50% 92%; }
+.stm-p.t { left: 31.7%; top: calc(16.7% * var(--k)); height: calc(75.5% * var(--k)); transition-delay: 0.15s; transform-origin: 50% 100%; }
+.stm-p.e { left: 63.9%; top: calc(35.5% * var(--k)); height: calc(60% * var(--k)); translate: -50% -50%; rotate: -36deg; transition-delay: 0.25s; }
+.stm-p.m { left: 72.5%; top: calc(33.4% * var(--k)); height: calc(65.6% * var(--k)); transition-delay: 0.35s; transform-origin: 50% 100%; }
+.stm-p.abacus { left: 25%; top: calc(7.3% * var(--k)); height: calc(21.9% * var(--k)); }
+.stm-p.divide { left: 81.9%; top: calc(10.9% * var(--k)); height: calc(11.3% * var(--k)); }
+.stm-p.tools { left: 1.3%; top: calc(74.5% * var(--k)); height: calc(25% * var(--k)); transform-origin: 50% 100%; }
+.stm-p.geo { left: 54.3%; top: calc(80.3% * var(--k)); height: calc(18.4% * var(--k)); }
+
+/* Each letter has its own motion */
+.stm.in .stm-p.s { animation: stmSway 4.6s ease-in-out 1s infinite; }
+.stm.in .stm-p.t { animation: stmHop 3.4s ease-in-out 1.2s infinite; }
+.stm.in .stm-p.e { animation: stmWobble 3.8s ease-in-out 1.4s infinite; }
+.stm.in .stm-p.m { animation: stmPulse 3.8s ease-in-out 1.6s infinite; }
+.stm.in .stm-p.abacus { animation: stmFloat 5s ease-in-out infinite; }
+.stm.in .stm-p.divide { animation: stmSpinPop 6s ease-in-out infinite; }
+.stm.in .stm-p.tools { animation: stmRock 4.2s ease-in-out infinite; }
+.stm.in .stm-p.geo { animation: stmFloat 4.6s ease-in-out -2s infinite; }
+.stm-p.l { cursor: pointer; }
+.stm.in .stm-p.l:hover { animation-duration: 1.2s; filter: drop-shadow(0 12px 14px rgba(28, 44, 75, 0.25)); }
+@keyframes stmSway { 50% { rotate: 3.5deg; } 0%, 100% { rotate: -3.5deg; } }
+@keyframes stmHop { 0%, 100% { translate: 0 0; scale: 1 1; } 45% { translate: 0 -3.5%; scale: 1 1.03; } 70% { translate: 0 0; scale: 1.02 0.98; } }
+/* E rests tilted, stands upright for a moment, then tilts back (as in Figma) */
+@keyframes stmWobble { 0%, 100% { rotate: -36deg; translate: -50% -50%; } 20% { rotate: -29deg; translate: -50% -52%; } 45% { rotate: -43deg; translate: -50% -54%; } 70% { rotate: -32deg; translate: -50% -51%; } 85% { rotate: -39deg; translate: -50% -50.5%; } }
+@keyframes stmPulse { 50% { scale: 1.05; translate: 0 -1.5%; } }
+@keyframes stmFloat { 50% { translate: 0 -8px; } }
+@keyframes stmSpinPop { 40% { rotate: 180deg; scale: 1.15; } 80%, 100% { rotate: 360deg; scale: 1; } }
+@keyframes stmRock { 50% { rotate: 4deg; } 0%, 100% { rotate: -3deg; } }
+
+/* Four chips inside the card, under a thin line */
+.stm-chips { list-style: none; margin: 0; padding: clamp(14px, 2.2vw, 28px) 3.3% clamp(16px, 3vw, 38px); border-top: 1px solid #f3e9bd; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.7%; }
+.stm-chips li { display: grid; gap: 4px; padding: 14px 12px; text-align: center; border: 1px solid var(--bd); border-radius: 18px; background: var(--bg); opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease var(--d), transform 0.5s ease var(--d), box-shadow 0.25s; }
+.stm.in .stm-chips li { opacity: 1; transform: none; }
+.stm.in .stm-chips li:hover { transform: translateY(-5px); box-shadow: 0 12px 22px rgba(28, 44, 75, 0.1); transition-delay: 0s; }
+.stm-chips b { font: 800 clamp(0.78rem, 1.15vw, 0.98rem) Manrope, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx); }
+.stm-chips span { font-size: clamp(0.72rem, 1vw, 0.88rem); color: #2a3550; }
+.stm-chips .sci { --bg: #f4f8ff; --bd: #dce8fa; --tx: #1e40af; }
+.stm-chips .tech { --bg: #f2fbf7; --bd: #cdeee1; --tx: #0f6a48; }
+.stm-chips .eng { --bg: #fffbed; --bd: #f6e8b4; --tx: #8a4a0b; }
+.stm-chips .math { --bg: #fff6f8; --bd: #f6d7df; --tx: #a3194a; }
+@media (max-width: 800px) { .stm-chips { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+@media (max-width: 640px) {
+  .stm-art { --k: 0.878; aspect-ratio: 1.75 / 1; }
+  .stm-chips { padding: 16px 14px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stm-p, .stm-chips li { transition: none; animation: none !important; }
+}

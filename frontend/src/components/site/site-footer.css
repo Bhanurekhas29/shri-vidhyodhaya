@@ -1,0 +1,69 @@
+/* Website footer */
+.sf { position: relative; margin-top: 60px; padding: 56px 0 0; color: #fff; background: var(--green); overflow-x: clip; font-family: var(--font-body); }
+/* Waves sit just above the footer; the pale gradient behind them fades the page into green */
+.sf-waves { position: absolute; left: 0; right: 0; top: -159px; height: 160px; overflow: hidden; pointer-events: none; background: linear-gradient(to bottom, rgba(102, 170, 72, 0), rgba(102, 170, 72, 0.16)); }
+.sf-waves svg { position: absolute; left: 0; bottom: -1px; width: 200%; height: 100%; }
+.sf-w-back { fill: #a9d39b; opacity: 0.8; animation: sf-slide 20s linear infinite reverse; }
+.sf-w-front { fill: var(--green); animation: sf-slide 13s linear infinite; }
+@keyframes sf-slide { to { transform: translateX(-50%); } }
+.sf-grid { display: grid; grid-template-columns: 1.15fr 0.7fr 1.35fr 1.15fr; gap: 40px; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 48px; }
+.sf-col { min-width: 0; opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; transition-delay: calc(var(--d, 0) * 120ms); }
+.sf.in .sf-col { opacity: 1; transform: none; }
+.sf-col h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font: 800 1.1rem var(--font-label); letter-spacing: 0.04em; text-transform: uppercase; color: var(--yellow); }
+.sf-col h3::before { content: ''; width: 10px; height: 10px; background: var(--yellow); border-radius: 50%; }
+.sf-col p { margin: 0 0 16px; font-size: 1.02rem; line-height: 1.75; }
+.sf-col ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+
+.sf-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.sf-logo { display: grid; place-items: center; flex: none; width: 80px; height: 80px; background: #fff; border-radius: 18px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); transition: transform 0.3s; }
+.sf-logo:hover { transform: rotate(-4deg) scale(1.05); }
+.sf-logo img { width: 62px; height: auto; max-height: 66px; object-fit: contain; }
+.sf-brand b { display: block; font: 700 1.35rem/1.15 var(--font-heading); text-transform: uppercase; }
+.sf-brand small { display: block; margin-top: 4px; font: 700 0.78rem/1.3 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--yellow); }
+
+.sf-link { display: inline-flex; align-items: center; gap: 6px; color: #fff; transition: transform 0.2s, color 0.2s; }
+.sf-link svg { width: 14px; height: 14px; }
+.sf-link:hover { color: var(--yellow); transform: translateX(6px); }
+.sf-contact li { display: flex; align-items: flex-start; gap: 12px; line-height: 1.6; }
+.sf-contact svg { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--yellow); }
+.sf-contact a, .sf-contact span { min-width: 0; overflow-wrap: break-word; color: #fff; }
+.sf-contact a:hover { color: var(--yellow); }
+
+.sf-social { display: flex; gap: 14px; margin-top: 22px; }
+.sf-social a { display: grid; place-items: center; width: 54px; height: 54px; background: #fff; border-radius: 50%; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15); transition: transform 0.25s, box-shadow 0.25s; }
+.sf-social a:hover { transform: translateY(-5px) scale(1.08); box-shadow: 0 12px 20px rgba(0, 0, 0, 0.22); }
+.sf-social svg { width: 26px; height: 26px; }
+
+.sf-hours { display: grid; gap: 6px; margin-bottom: 18px; padding: 16px 18px; font-size: 0.92rem; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 18px; }
+.sf-hours b { display: flex; align-items: center; gap: 8px; font: 800 0.92rem var(--font-label); letter-spacing: 0.03em; text-transform: uppercase; color: var(--yellow); }
+.sf-hours svg { width: 18px; height: 18px; }
+.sf-hours span { color: rgba(255, 255, 255, 0.9); }
+.sf-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; font-weight: 700; font-size: 0.95rem; color: var(--green); background: #fff; border-radius: 99px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14); transition: transform 0.25s, box-shadow 0.25s, color 0.25s, background 0.25s; }
+.sf-btn svg { width: 18px; height: 18px; }
+.sf-btn:hover { color: #fff; background: var(--pink); transform: translateY(-3px); box-shadow: 0 12px 22px rgba(0, 0, 0, 0.2); }
+
+.sf-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; width: 100%; max-width: 1440px; margin: 0 auto; padding: 22px clamp(16px, 4vw, 48px); font-size: 0.92rem; border-top: 1px solid rgba(255, 255, 255, 0.28); }
+.sf-bottom p { margin: 0; }
+.sf-bl { display: flex; align-items: center; gap: 10px 22px; flex-wrap: wrap; }
+.sf-blink { color: rgba(255, 255, 255, 0.92); }
+.sf-blink:hover { color: var(--yellow); text-decoration: underline; }
+.sf-note { color: var(--yellow); }
+.sf-credit { padding: 14px 16px; font-size: 0.88rem; text-align: center; background: rgba(0, 0, 0, 0.18); }
+.sf-credit a { font-weight: 700; color: var(--yellow); text-decoration: underline; }
+
+@media (max-width: 1024px) { .sf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; } }
+@media (max-width: 640px) {
+  .sf { padding-top: 44px; }
+  .sf-waves { top: -99px; height: 100px; }
+  .sf-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-bottom: 36px; }
+  .sf-brand b { font-size: 1.15rem; }
+  .sf-bottom { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .sf-w-back, .sf-w-front { animation: none; } .sf-col { opacity: 1; transform: none; transition: none; } .sf-link, .sf-social a, .sf-btn, .sf-logo { transition: none; } }
+
+/* Email stays on one line; Privacy and Terms are buttons that look like links */
+.sf-contact a[href^="mailto"] { overflow-wrap: normal; word-break: normal; white-space: nowrap; font-size: clamp(.78rem, 1.3vw, .95rem); }
+@media (max-width: 420px) { .sf-contact a[href^="mailto"] { font-size: .8rem; } }
+button.sf-blink { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+/* Keep the credit line clear of the floating buttons on phones */
+@media (max-width: 640px) { .sf-credit { padding: 14px 66px 14px 16px; text-align: left; } }

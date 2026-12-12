@@ -1,0 +1,38 @@
+/* About "How We Help Children Grow" */
+.grw { padding: 0 clamp(16px, 4vw, 48px) clamp(56px, 7vw, 100px); background: #faf5ee; }
+.grw-head { max-width: 760px; margin: 0 auto; padding-top: clamp(48px, 7vw, 96px); text-align: center; }
+.grw-head > * { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.grw.in .grw-head > * { opacity: 1; transform: none; }
+.grw.in .grw-head > :nth-child(2) { transition-delay: 0.1s; }
+.grw.in .grw-head > :nth-child(3) { transition-delay: 0.2s; }
+.grw-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 9px 20px; font: 700 0.9rem var(--font-label); letter-spacing: 0.06em; text-transform: uppercase; color: #f0a020; background: #fff; border: 1px solid #f1e6d4; border-radius: 99px; }
+.grw-pill svg { width: 17px; height: 17px; }
+.grw h2 { margin: 16px 0 12px; font: 700 clamp(1.15rem, 2vw, 1.4rem)/1.3 var(--font-heading); color: var(--navy); }
+.grw-text { margin: 0; font-size: clamp(0.95rem, 1.3vw, 1.05rem); line-height: 1.7; color: #4b4f58; }
+
+.grw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); max-width: 1344px; margin: clamp(28px, 4vw, 48px) auto 0; }
+.grw-card { display: flex; flex-direction: column; padding: 16px 16px 20px; color: #fff; background: var(--sw); border-radius: 28px; box-shadow: 0 14px 28px rgba(28, 44, 75, 0.1); opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease var(--d), transform 0.7s ease var(--d), box-shadow 0.3s; }
+.grw.in .grw-card { opacity: 1; transform: none; }
+.grw.in .grw-card:hover { transform: translateY(-8px); box-shadow: 0 22px 38px rgba(28, 44, 75, 0.18); transition-delay: 0s; }
+.grw-ph { position: relative; aspect-ratio: 1.36; overflow: hidden; background: rgba(255, 255, 255, 0.25); border: 3px solid #fff; border-radius: 20px; }
+.grw-ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.grw-card:hover .grw-ph img { transform: scale(1.07); }
+.grw-ic { position: absolute; left: 10px; bottom: 10px; display: grid; place-items: center; width: 46px; height: 46px; color: var(--sw); background: #fff; border-radius: 50%; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); transition: transform 0.4s; }
+.grw-card:hover .grw-ic { transform: rotate(-12deg) scale(1.1); }
+.grw-ic svg { width: 22px; height: 22px; }
+.grw-card h3 { margin: 16px 6px 8px; color: #fff; font: 700 1.08rem/1.3 var(--font-heading); }
+.grw-card p { flex: 1; margin: 0 6px 18px; font-size: 0.95rem; line-height: 1.65; color: rgba(255, 255, 255, 0.93); }
+.grw-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 18px; font: 700 0.95rem var(--font-body); color: var(--sw); background: #fff; border-radius: 99px; transition: transform 0.25s, box-shadow 0.25s; }
+.grw-btn svg { width: 17px; height: 17px; transition: transform 0.25s; }
+.grw-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18); }
+.grw-btn:hover svg { transform: translateX(4px); }
+.grw-card.yellow .grw-ic, .grw-card.yellow .grw-btn { color: #c99a00; }
+
+@media (max-width: 980px) { .grw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  .grw-grid { grid-template-columns: 1fr; }
+  .grw-card { border-radius: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grw-head > *, .grw-card { opacity: 1; transform: none; transition: none; }
+}

@@ -1,0 +1,17 @@
+/* Footer pop-ups: Privacy Policy and Terms of Admission */
+.lgp { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(20, 30, 50, .6); animation: lgp-fade .25s ease; }
+.lgp-in { position: relative; width: min(640px, 100%); max-height: 88vh; display: flex; flex-direction: column; padding: 30px 28px 24px; border-radius: 24px; background: #fff; box-shadow: 0 30px 70px rgba(0, 0, 0, .35); animation: lgp-pop .3s cubic-bezier(.2, .9, .3, 1.2); }
+.lgp-in h2 { margin: 0 44px 16px 0; font-size: 1.6rem; color: #1c2c4b; }
+.lgp-body { overflow-y: auto; padding-right: 6px; }
+.lgp-body h3 { margin: 0 0 4px; font-size: 1.02rem; color: #2f8a4f; }
+.lgp-body p { margin: 0 0 14px; color: #4b5568; line-height: 1.65; }
+.lgp-x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #eef3ef; color: #1c2c4b; cursor: pointer; transition: background .2s, transform .2s; }
+.lgp-x:hover { background: #f0568c; color: #fff; transform: rotate(90deg); }
+.lgp-x:focus-visible, .lgp-ok:focus-visible { outline: 3px solid #2f8a4f; outline-offset: 2px; }
+.lgp-x svg { width: 20px; height: 20px; }
+.lgp-ok { align-self: flex-end; margin-top: 6px; padding: 11px 26px; border: 0; border-radius: 999px; background: #2f8a4f; color: #fff; font: 600 .95rem Poppins, sans-serif; cursor: pointer; }
+.lgp-ok:hover { background: #247a42; }
+@keyframes lgp-fade { from { opacity: 0; } }
+@keyframes lgp-pop { from { opacity: 0; transform: translateY(20px) scale(.95); } }
+@media (max-width: 600px) { .lgp-in { padding: 24px 18px 18px; } .lgp-in h2 { font-size: 1.35rem; } }
+@media (prefers-reduced-motion: reduce) { .lgp, .lgp-in { animation: none; } }

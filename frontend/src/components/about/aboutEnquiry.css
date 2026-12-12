@@ -1,0 +1,43 @@
+/* About - "Online Admission Desk" form */
+.aenq { position: relative; padding: clamp(50px, 6vw, 80px) clamp(16px, 4vw, 48px) clamp(56px, 7vw, 90px); background: #1f7a74; }
+.aenq-head { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 700px; margin: 0 auto 36px; text-align: center; opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.aenq.in .aenq-head { opacity: 1; transform: none; }
+.aenq-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 16px; font: 700 0.72rem var(--font-label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); background: #fff; border-radius: 99px; box-shadow: 0 4px 12px rgba(28, 44, 75, 0.06); }
+.aenq-pill svg { width: 16px; height: 16px; color: var(--pink); }
+.aenq h2 { margin: 0; font: 600 clamp(1.9rem, 4vw, 2.8rem)/1.2 var(--font-heading); color: #fff; }
+.aenq-text { margin: 0; color: #e4f3f1; line-height: 1.6; }
+
+.aenq-card { max-width: 672px; margin: 0 auto; padding: clamp(24px, 4vw, 48px); background: #fff; border-radius: 36px; box-shadow: 0 22px 50px rgba(28, 44, 75, 0.1); opacity: 0; transform: translateY(34px); transition: opacity 0.8s ease 0.15s, transform 0.8s ease 0.15s; }
+.aenq.in .aenq-card { opacity: 1; transform: none; }
+.aenq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.aenq label { display: block; margin: 18px 0 8px; font: 700 0.8rem var(--font-label); color: var(--navy); }
+.aenq label b { color: #d4202e; }
+.aenq label small { font-weight: 400; font-size: 0.8rem; }
+.aenq-grid > div:nth-child(-n + 2) label { margin-top: 0; }
+.aenq input:not(.aenq-trap), .aenq select, .aenq textarea { width: 100%; padding: 15px 18px; font: inherit; font-size: 0.92rem; color: var(--navy); background: #eef3ec; border: 2px solid transparent; border-radius: 18px; outline: none; transition: border-color 0.25s, background 0.25s, box-shadow 0.25s; }
+.aenq textarea { resize: vertical; }
+.aenq ::placeholder { color: #9aa3b4; }
+.aenq input:focus, .aenq select:focus, .aenq textarea:focus { background: #fff; border-color: var(--pink); box-shadow: 0 0 0 4px rgba(232, 48, 122, 0.12); }
+.aenq-phone { display: flex; align-items: stretch; background: #eef3ec; border: 2px solid transparent; border-radius: 18px; overflow: hidden; transition: border-color 0.25s, background 0.25s, box-shadow 0.25s; }
+.aenq-phone:focus-within { background: #fff; border-color: var(--pink); box-shadow: 0 0 0 4px rgba(232, 48, 122, 0.12); }
+.aenq-phone span { display: grid; place-items: center; padding: 0 14px; font: 700 0.85rem var(--font-label); color: var(--navy); background: #e1e8df; }
+.aenq .aenq-phone input { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.aenq-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.aenq-err { margin: 16px 0 0; padding: 10px 14px; font-size: 0.88rem; color: #b3261e; background: #fdecea; border-radius: 12px; }
+.aenq-send { display: block; width: 100%; margin-top: 22px; padding: 16px; font: 700 1rem var(--font-label); color: #fff; background: linear-gradient(135deg, #e8307a, #c4235f); border: 0; border-radius: 99px; box-shadow: 0 14px 28px rgba(232, 48, 122, 0.3); cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; }
+.aenq-send:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(232, 48, 122, 0.4); }
+.aenq-send:disabled { opacity: 0.7; cursor: wait; }
+.aenq-note { display: flex; align-items: flex-start; justify-content: center; gap: 10px; margin: 18px 0 0; font-size: 0.82rem; line-height: 1.5; text-align: center; color: #4b4f58; }
+.aenq-note svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: #2fa84f; }
+.aenq-done { display: grid; justify-items: center; gap: 14px; padding: 28px 0; text-align: center; }
+.aenq-done span { display: grid; place-items: center; width: 64px; height: 64px; color: #fff; background: #2fa84f; border-radius: 50%; }
+.aenq-done span svg { width: 32px; height: 32px; }
+.aenq-done h3 { margin: 0; font: 600 1.3rem var(--font-heading); color: var(--navy); }
+.aenq-done button { padding: 12px 24px; font: 700 0.9rem var(--font-label); color: var(--pink); background: #fff; border: 2px solid var(--pink); border-radius: 99px; cursor: pointer; }
+
+@media (max-width: 560px) {
+  .aenq-grid { grid-template-columns: 1fr; }
+  .aenq-grid > div:nth-child(2) label { margin-top: 18px; }
+  .aenq-card { border-radius: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .aenq-head, .aenq-card { opacity: 1; transform: none; transition: none; } }

@@ -1,0 +1,36 @@
+/* About - gradient "Admissions Open" banner */
+.cta { max-width: 1344px; margin: 0 auto; padding: 30px clamp(16px, 4vw, 48px) 70px; }
+.cta-card { position: relative; display: grid; grid-template-columns: 1.25fr 0.75fr; align-items: end; min-height: 340px; overflow: hidden; background: linear-gradient(90deg, #ee3a7c 0%, #f08a3c 55%, #e8c07a 100%); border-radius: 40px; box-shadow: 0 24px 50px rgba(232, 48, 122, 0.18); opacity: 0; transform: translateY(36px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.cta.in .cta-card { opacity: 1; transform: none; }
+.cta-bubble { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.12); pointer-events: none; }
+.cta-bubble.a { top: -40px; left: -40px; width: 190px; height: 190px; animation: cta-float 8s ease-in-out infinite; }
+.cta-bubble.b { bottom: -80px; left: 52%; width: 280px; height: 280px; animation: cta-float 10s ease-in-out infinite reverse; }
+@keyframes cta-float { 50% { transform: translate(10px, 14px); } }
+.cta-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(28px, 4vw, 48px) 0 clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px); color: #fff; }
+.cta-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 16px; font: 700 0.78rem var(--font-label); letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.25); border-radius: 99px; }
+.cta-badge svg { width: 16px; height: 16px; }
+.cta h2 { margin: 0; max-width: 620px; font: 700 clamp(1.8rem, 3.6vw, 2.9rem)/1.15 var(--font-heading); letter-spacing: -0.01em; }
+.cta-text { margin: 0; max-width: 560px; line-height: 1.6; opacity: 0.95; }
+.cta-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+.cta-btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; font: 700 0.95rem var(--font-label); text-decoration: none; border-radius: 99px; transition: transform 0.25s, box-shadow 0.25s; }
+.cta-btn svg { width: 18px; height: 18px; }
+.cta-btn.dark { color: #fff; background: var(--navy); }
+.cta-btn.light { color: var(--navy); background: #fff; }
+.cta-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 26px rgba(0, 0, 0, 0.2); }
+.cta-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; width: fit-content; max-width: 100%; padding-top: 16px; font-size: 0.92rem; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+.cta-contact a { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; }
+.cta-contact a:hover { text-decoration: underline; }
+.cta-contact svg { width: 16px; height: 16px; color: #ffe07a; }
+.cta-kid { position: relative; z-index: 1; align-self: end; justify-self: end; width: 100%; max-height: 380px; object-fit: contain; object-position: bottom right; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.18)); transition: transform 0.5s ease; }
+.cta-card:hover .cta-kid { transform: scale(1.03); }
+
+@media (max-width: 860px) {
+  .cta { padding-bottom: 50px; }
+  .cta-card { grid-template-columns: 1fr; border-radius: 30px; }
+  .cta-copy { padding: 28px 22px 8px; }
+  .cta-kid { max-width: 280px; max-height: 260px; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-card { opacity: 1; transform: none; transition: none; }
+  .cta-bubble { animation: none; }
+}

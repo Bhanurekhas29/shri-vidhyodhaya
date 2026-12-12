@@ -1,0 +1,49 @@
+/* About "Our Purpose" */
+.prp { position: relative; overflow: hidden; padding: clamp(56px, 7vw, 100px) 0; background: #faf5ee; }
+.prp-bg { position: absolute; border-radius: 50%; pointer-events: none; }
+.prp-bg.r1 { top: -60px; left: -80px; width: 280px; height: 280px; border: 26px solid #fbe1ea; animation: prpFloat 9s ease-in-out infinite; }
+.prp-bg.r2 { top: 110px; left: -60px; width: 220px; height: 220px; border: 18px solid #fbe1ea; opacity: 0.7; animation: prpFloat 11s ease-in-out infinite reverse; }
+.prp-bg.sun { right: -90px; top: 38%; width: 240px; height: 240px; background: #fdf3c8; opacity: 0.8; }
+@keyframes prpFloat { 50% { transform: translate(10px, 14px); } }
+
+.prp-in { position: relative; display: grid; grid-template-columns: 0.95fr 1.05fr; align-items: center; gap: clamp(28px, 5vw, 72px); max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+
+.prp-art { position: relative; padding: 0 0 28px 20px; opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.prp.in .prp-art { opacity: 1; transform: none; }
+.prp-frame { padding: 12px; background: #fff; border-radius: 34px; box-shadow: 0 24px 44px rgba(28, 44, 75, 0.12); }
+.prp-frame img { display: block; width: 100%; aspect-ratio: 1.1; object-fit: cover; border-radius: 24px; }
+.prp-ring { position: absolute; right: -14px; bottom: 6px; width: clamp(90px, 14vw, 150px); aspect-ratio: 1; border: clamp(10px, 1.6vw, 16px) solid #f2a02a; border-radius: 50%; animation: prpSpin 8s ease-in-out infinite; }
+@keyframes prpSpin { 50% { transform: scale(1.08) rotate(20deg); } }
+.prp-dot { position: absolute; left: 4px; bottom: 6px; width: 30px; height: 30px; border: 3px solid var(--pink); border-radius: 50%; background: #fff; animation: prpFloat 5s ease-in-out infinite; }
+
+.prp-copy > * { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.prp.in .prp-copy > * { opacity: 1; transform: none; }
+.prp.in .prp-copy > :nth-child(2) { transition-delay: 0.1s; }
+.prp.in .prp-copy > :nth-child(3) { transition-delay: 0.2s; }
+.prp.in .prp-copy > :nth-child(4) { transition-delay: 0.3s; }
+.prp-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 18px; font: 700 0.78rem var(--font-label); letter-spacing: 0.07em; text-transform: uppercase; color: var(--pink); background: #fde4e8; border-radius: 99px; }
+.prp-pill i { font: italic 600 0.95rem Georgia, 'Times New Roman', serif; letter-spacing: 0; text-transform: none; color: #e8962a; }
+.prp-pill b { font-size: 0.7rem; }
+.prp h2 { margin: 18px 0 14px; font: 700 clamp(1.9rem, 3.6vw, 2.9rem)/1.1 var(--font-heading); letter-spacing: -0.02em; color: var(--navy); }
+.prp h2 em { font-style: normal; color: var(--pink); }
+.prp-text { margin: 0 0 26px; font-size: clamp(0.98rem, 1.3vw, 1.06rem); line-height: 1.7; color: #4b4f58; }
+
+.prp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px clamp(18px, 3vw, 36px); }
+.prp-item { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease var(--d), transform 0.6s ease var(--d); }
+.prp.in .prp-item { opacity: 1; transform: none; }
+.prp-ic { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px; color: var(--tc); background: color-mix(in srgb, var(--tc) 14%, #fff); border: 1px solid color-mix(in srgb, var(--tc) 28%, #fff); border-radius: 14px; transition: transform 0.35s; }
+.prp-item:hover .prp-ic { transform: translateY(-4px) rotate(-8deg); }
+.prp-ic svg { width: 24px; height: 24px; }
+.prp-item h3 { margin: 0 0 6px; font: 700 1.08rem var(--font-heading); color: var(--navy); }
+.prp-item p { margin: 0; font-size: 0.95rem; line-height: 1.65; color: #4b4f58; }
+
+@media (max-width: 860px) {
+  .prp-in { grid-template-columns: 1fr; }
+  .prp-art { padding-left: 8px; }
+  .prp-bg.sun { top: auto; bottom: 6%; right: -90px; width: 170px; height: 170px; }
+}
+@media (max-width: 520px) { .prp-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .prp-art, .prp-copy > *, .prp-item { opacity: 1; transform: none; transition: none; }
+  .prp-bg, .prp-ring, .prp-dot { animation: none; }
+}

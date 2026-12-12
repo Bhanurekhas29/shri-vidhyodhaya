@@ -1,0 +1,25 @@
+/* Home hero settings page */
+.hh-slides { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.hh-slide { position: relative; overflow: hidden; background: var(--bg-sage); border: 1.5px solid #e1e8e3; border-radius: 14px; }
+.hh-slide img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.hh-slide .hs-num { position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; font-size: 0.85rem; }
+.hh-act { display: flex; gap: 6px; padding: 8px; }
+.hh-act button { display: grid; place-items: center; flex: 1; height: 36px; color: var(--navy); background: #fff; border: 1.5px solid #d5ddd8; border-radius: 10px; cursor: pointer; }
+.hh-act button svg { width: 17px; height: 17px; }
+.hh-act button:hover:not(:disabled) { color: #fff; background: var(--navy); border-color: var(--navy); }
+.hh-act button:disabled { opacity: 0.4; cursor: default; }
+.hh-act button.del { color: #c0392b; background: #fdecea; border-color: #f4c5bf; }
+.hh-act button.del:hover { color: #fff; background: #c0392b; border-color: #c0392b; }
+.hh-add { display: grid; place-content: center; justify-items: center; gap: 6px; min-height: 150px; font: 600 0.95rem var(--font-body); color: var(--pink); background: #fff; border: 2px dashed var(--pink); border-radius: 14px; cursor: pointer; }
+.hh-add:hover { background: var(--bg-pink); }
+.hh-add svg { width: 26px; height: 26px; }
+.hh-secs { max-width: 240px; }
+.fld .hint { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-secondary); }
+.fld .hint svg { width: 15px; height: 15px; flex: none; }
+@media (max-width: 640px) { .hh-slides { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ap-photo { display: grid; grid-template-columns: minmax(0, 280px) 1fr; align-items: center; gap: 18px; }
+.ap-photo img, .ap-none { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; border: 1.5px solid #e1e8e3; }
+.ap-none { display: grid; place-content: center; justify-items: center; gap: 6px; color: var(--text-secondary); background: var(--bg-sage); border-style: dashed; }
+.ap-none svg { width: 26px; height: 26px; }
+.ap-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 640px) { .ap-photo { grid-template-columns: minmax(0, 1fr); } }

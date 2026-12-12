@@ -1,0 +1,23 @@
+/* Floating contact buttons (bottom right) */
+.fc { position: fixed; right: 18px; bottom: 18px; z-index: 900; display: flex; flex-direction: column; gap: 12px; }
+.fc-btn { position: relative; display: grid; place-items: center; width: 56px; height: 56px; color: #fff; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 8px 20px rgba(28, 44, 75, 0.28); text-decoration: none; animation: fc-bob 2.4s ease-in-out var(--d) infinite; transition: transform 0.2s; }
+.fc-btn svg { width: 28px; height: 28px; }
+.fc-btn:hover, .fc-btn:focus-visible { transform: scale(1.14) rotate(-8deg); animation-play-state: paused; }
+.fc-btn::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid currentColor; opacity: 0; animation: fc-ring 2.4s ease-out var(--d) infinite; pointer-events: none; }
+.fc-btn.wa { background: #25d366; }
+.fc-btn.ph { background: #ff8a1f; }
+.fc-btn.ml { background: #8b5cf6; }
+.fc-btn.wa::after { color: #25d366; }
+.fc-btn.ph::after { color: #ff8a1f; }
+.fc-btn.ml::after { color: #8b5cf6; }
+.fc-tip { position: absolute; right: 68px; top: 50%; padding: 6px 14px; font: 700 0.85rem var(--font-label, 'DM Sans', sans-serif); color: #fff; white-space: nowrap; background: #1c2c4b; border-radius: 99px; opacity: 0; transform: translate(8px, -50%); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+.fc-btn:hover .fc-tip, .fc-btn:focus-visible .fc-tip { opacity: 1; transform: translate(0, -50%); }
+@keyframes fc-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes fc-ring { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(1.45); opacity: 0; } }
+@media (max-width: 640px) {
+  .fc { right: 10px; bottom: 10px; gap: 8px; }
+  .fc-btn { width: 44px; height: 44px; border-width: 2px; }
+  .fc-btn svg { width: 22px; height: 22px; }
+  .fc-tip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fc-btn, .fc-btn::after { animation: none; } }

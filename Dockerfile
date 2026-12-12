@@ -16,7 +16,8 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 # Our own Apache setup replaces the default site and port settings
-RUN rm -f /etc/apache2/sites-enabled/000-default.conf /etc/apache2/ports.conf
+# (ports.conf is emptied, not deleted: apache2.conf still includes it)
+RUN rm -f /etc/apache2/sites-enabled/000-default.conf && : > /etc/apache2/ports.conf
 COPY docker/apache.conf /etc/apache2/conf-enabled/site.conf
 
 COPY --from=build /app/dist /var/www/site

@@ -1,0 +1,7 @@
+**/node_modules
+**/dist
+.git
+.claude
+backend/config/config.php
+backend/logs
+backend/database/*dump*.sql

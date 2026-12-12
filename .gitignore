@@ -14,3 +14,6 @@ backend/logs/*
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local database copy (contains the admin password hash)
+backend/database/*dump*.sql

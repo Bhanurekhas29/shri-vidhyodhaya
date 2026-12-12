@@ -13,7 +13,9 @@ header('Content-Type: application/json; charset=utf-8');
 ini_set('display_errors', '0');
 
 // Safe session cookie for the admin login
+$https = ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || !empty($_SERVER['HTTPS']);
 session_set_cookie_params([
+    'secure'   => $https,
     'httponly' => true,
     'samesite' => 'Lax',
     'path'     => '/',

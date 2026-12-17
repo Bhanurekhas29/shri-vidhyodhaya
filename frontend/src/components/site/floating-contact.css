@@ -30,4 +30,4 @@
   .fc-btn svg { width: 22px; height: 22px; }
   .fc-tip { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .fc-btn, 
+@media (prefers-reduced-motion: reduce) { .fc-btn { animation: none; } }

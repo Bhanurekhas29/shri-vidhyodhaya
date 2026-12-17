@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, post } from '../../services/api.js'
-import { InfoIcon, ImageIcon, UsersIcon, PlusIcon, TrashIcon, AlertIcon, HomeIcon, ArrowUpIcon, ArrowDownIcon } from '../components/Icons.jsx'
+import { InfoIcon, UsersIcon, PlusIcon, TrashIcon, AlertIcon, HomeIcon, ArrowUpIcon, ArrowDownIcon } from '../components/Icons.jsx'
 import SectionHead from '../components/SectionHead.jsx'
-import ImagePicker from '../components/ImagePicker.jsx'
 import { LEADER_COLORS } from '../../components/about/leaderColors.js'
 import '../styles/forms.css'
 import '../styles/settings.css'
@@ -18,7 +17,6 @@ export default function AboutLeaders() {
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [toast, setToast] = useState('')
-  const [pickFor, setPickFor] = useState(-1)
   const toastTimer = useRef(null)
 
   useEffect(() => {
@@ -119,27 +117,18 @@ export default function AboutLeaders() {
                     <button type="button" className="del" onClick={() => setF({ ...f, leaders: f.leaders.filter((_, n) => n !== i) })} disabled={f.leaders.length <= 1} aria-label="Remove leader"><TrashIcon /></button>
                   </div>
                 </div>
-                <div className="av-body">
-                  <div className="av-photo">
-                    {l.photo ? <img src={l.photo.url} alt="" /> : <span><ImageIcon /> No photo</span>}
-                    <button type="button" className="btn-sm" onClick={() => setPickFor(i)}>{l.photo ? 'Change photo' : 'Choose photo'}</button>
-                    {l.photo && <button type="button" className="btn-sm remove" onClick={() => edit(i, { photo: null })}><TrashIcon /> Remove</button>}
-                  </div>
+                <div className="av-body" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
                   <div className="av-fields">
-                    <div className="fld">
-                      <label htmlFor={`al-alt${i}`}>Photo description <span className="opt">(for screen readers and search)</span></label>
-                      <input id={`al-alt${i}`} value={l.alt || ''} onChange={(e) => edit(i, { alt: e.target.value })} maxLength={200} placeholder="Describe what the photo shows" />
-                    </div>
                     <div className="fld">
                       <label htmlFor={`al-n${i}`}>Name</label>
                       <input id={`al-n${i}`} value={l.name} onChange={(e) => edit(i, { name: e.target.value })} maxLength={60} />
                     </div>
                     <div className="fld">
-                      <label htmlFor={`al-r${i}`}>Role</label>
+                      <label htmlFor={`al-r${i}`}>Role <span className="opt">(big title at the top, e.g. Founder; text after a · shows under the name)</span></label>
                       <input id={`al-r${i}`} value={l.role} onChange={(e) => edit(i, { role: e.target.value })} maxLength={80} />
                     </div>
                     <div className="fld">
-                      <label htmlFor={`al-m${i}`}>Message <span className="opt">(shown in a glass card under the photo)</span></label>
+                      <label htmlFor={`al-m${i}`}>Message <span className="opt">(shown under the name; long messages get a Read full message button)</span></label>
                       <textarea id={`al-m${i}`} rows={10} value={l.message || ''} onChange={(e) => edit(i, { message: e.target.value })} maxLength={1800} />
                     </div>
                     <div>
@@ -164,16 +153,6 @@ export default function AboutLeaders() {
       </form>
 
       {toast && <div className="toast" role="status">{toast}</div>}
-      {pickFor >= 0 && (
-        <ImagePicker
-          picked={f.leaders[pickFor]?.photo ? [f.leaders[pickFor].photo.file] : []}
-          room={1}
-          max={1}
-          single
-          onClose={() => setPickFor(-1)}
-          onAdd={(im) => setF((cur) => ({ ...cur, leaders: cur.leaders.map((l, n) => (n === pickFor ? { ...l, photo: { file: im.file, url: im.url } } : l)) }))}
-        />
-      )}
     </>
   )
 }

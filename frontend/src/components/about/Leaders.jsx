@@ -11,13 +11,9 @@ function Heading({ text }) {
 const CapIcon = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11.500V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-4.500" /></svg>
 const SparkIcon = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3l1.900 5.100L17 10l-5.100 1.900L10 17l-1.900-5.100L3 10l5.100-1.900zM18 14l.9 2.100L21 17l-2.100.9L18 20l-.9-2.100L15 17l2.100-.9z" /></svg>
 
-// First letters of the name, shown when no photo is chosen
-const initials = (name) => name.replace(/^(mr|mrs|ms|dr)\.?\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('')
-
 const QuoteIcon = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 17.500V12c0-4 2-6.500 6-7l.5 1.800C8.600 7.200 8 8.600 8 10h3v7.500zm9 0V12c0-4 2-6.500 6-7l.5 1.800C17.600 7.200 17 8.600 17 10h3v7.500z" /></svg>
-const StarIcon = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.300l-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.9z" /></svg>
 
-// One leader card: photo ring, name, role badge, then the message (cut short with a Read full message button)
+// One leader card: coloured title band (Founder / Chairman), name, then the message (cut short with a Read full message button)
 function Card({ l, i }) {
   const [open, setOpen] = useState(false)
   const paras = (l.message || '').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean)
@@ -36,16 +32,14 @@ function Card({ l, i }) {
   return (
     <article className="ldr-card" style={{ '--c': LEADER_COLORS[l.color]?.bg || '#d87848', '--i': i }}>
       <div className="ldr-tilt" onMouseMove={tilt} onMouseLeave={flat}>
-        <div className="ldr-cover" aria-hidden="true"><i /><i /></div>
-        <div className="ldr-prof">
-          <div className="ldr-halo">
-            <div className="ldr-pic">
-              {l.photo ? <img src={l.photo.url} alt={l.alt || l.name} loading="lazy" decoding="async" /> : <span aria-hidden="true">{initials(l.name)}</span>}
-            </div>
-            <span className="ldr-star"><StarIcon /></span>
+        {role && (
+          <div className="ldr-band">
+            <small>Message from the</small>
+            <b>{role}</b>
           </div>
+        )}
+        <div className="ldr-prof">
           <h3>{l.name}</h3>
-          {role && <span className="ldr-role">{role}</span>}
           {more.length > 0 && <p className="ldr-role2">{more.join(' · ')}</p>}
         </div>
         {paras.length > 0 && (

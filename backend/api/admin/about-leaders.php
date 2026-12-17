@@ -20,7 +20,7 @@ $text = function ($src, $key, $max, $label, $required = false) use ($bad) {
 };
 
 $enabled = !empty($in['enabled']);
-$pill    = $text($in, 'pill', 30, 'Pill text');
+$pill    = $text($in, 'pill', 60, 'Pill text');
 $estL    = $text($in, 'est_label', 20, 'Small label');
 $estT    = $text($in, 'est_text', 20, 'Small label text');
 $eyebrow = $text($in, 'eyebrow', 30, 'Eyebrow');
@@ -28,6 +28,13 @@ $heading = $text($in, 'heading', 60, 'Heading', true);
 if (substr_count($heading, '*') % 2 !== 0) $bad('Heading: every * needs a closing * (they mark the coloured words)');
 $desc    = $text($in, 'text', 220, 'Paragraph');
 $chip    = $text($in, 'chip', 30, 'Chip text');
+
+// Message keeps its paragraph breaks (blank lines), other spacing is tidied
+$msg = function ($v, $label) use ($bad) {
+    $v = trim(preg_replace("/[ \t]+/", ' ', preg_replace("/\n{3,}/", "\n\n", str_replace("\r", '', strip_tags((string) $v)))));
+    if (mb_strlen($v) > 1800) $bad("$label is too long (1800 characters at most)");
+    return $v;
+};
 
 $leaders = [];
 foreach (is_array($in['leaders'] ?? null) ? $in['leaders'] : [] as $i => $l) {
@@ -38,11 +45,11 @@ foreach (is_array($in['leaders'] ?? null) ? $in['leaders'] : [] as $i => $l) {
     $color = $l['color'] ?? '';
     if (!in_array($color, LEADER_COLORS, true)) $bad("Leader $no: choose a colour");
     $leaders[] = [
-        'name'  => $text($l, 'name', 40, "Leader $no name", true),
-        'role'  => $text($l, 'role', 40, "Leader $no role"),
+        'name'  => $text($l, 'name', 60, "Leader $no name", true),
+        'role'  => $text($l, 'role', 80, "Leader $no role"),
         'color' => $color,
         'photo' => $photo, 'alt' => $text($l, 'alt', 200, 'Photo description'),
-        'message' => $text($l, 'message', 400, "Leader $no message"),
+        'message' => $msg($l['message'] ?? '', "Leader $no message"),
     ];
 }
 if (count($leaders) < 1 || count($leaders) > 4) $bad('Add 1 to 4 leaders');

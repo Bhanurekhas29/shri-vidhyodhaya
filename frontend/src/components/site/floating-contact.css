@@ -1,23 +1,33 @@
 /* Floating contact buttons (bottom right) */
-.fc { position: fixed; right: 18px; bottom: 18px; z-index: 900; display: flex; flex-direction: column; gap: 12px; }
-.fc-btn { position: relative; display: grid; place-items: center; width: 56px; height: 56px; color: #fff; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 8px 20px rgba(28, 44, 75, 0.28); text-decoration: none; animation: fc-bob 2.4s ease-in-out var(--d) infinite; transition: transform 0.2s; }
+.fc { position: fixed; right: 18px; bottom: 18px; z-index: 900; display: flex; transition: translate 0.25s ease; flex-direction: column; gap: 12px; }
+.fc-btn { position: relative; display: grid; place-items: center; width: 56px; height: 56px; color: #fff; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 8px 20px rgba(28, 44, 75, 0.28); text-decoration: none; transition: transform 0.2s; }
 .fc-btn svg { width: 28px; height: 28px; }
-.fc-btn:hover, .fc-btn:focus-visible { transform: scale(1.14) rotate(-8deg); animation-play-state: paused; }
-.fc-btn::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid currentColor; opacity: 0; animation: fc-ring 2.4s ease-out var(--d) infinite; pointer-events: none; }
+.fc-btn:hover, .fc-btn:focus-visible { transform: scale(1.14) rotate(-8deg); }
 .fc-btn.wa { background: #25d366; }
 .fc-btn.ph { background: #ff8a1f; }
 .fc-btn.ml { background: #8b5cf6; }
-.fc-btn.wa::after { color: #25d366; }
-.fc-btn.ph::after { color: #ff8a1f; }
-.fc-btn.ml::after { color: #8b5cf6; }
 .fc-tip { position: absolute; right: 68px; top: 50%; padding: 6px 14px; font: 700 0.85rem var(--font-label, 'DM Sans', sans-serif); color: #fff; white-space: nowrap; background: #1c2c4b; border-radius: 99px; opacity: 0; transform: translate(8px, -50%); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
 .fc-btn:hover .fc-tip, .fc-btn:focus-visible .fc-tip { opacity: 1; transform: translate(0, -50%); }
-@keyframes fc-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
-@keyframes fc-ring { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(1.45); opacity: 0; } }
+/* Slight vibration: WhatsApp first, then the call icon */
+.fc-btn.wa, .fc-btn.ph { animation: fc-shake 5s ease-in-out infinite; }
+.fc-btn.ph { animation-delay: 0.9s; }
+.fc-btn:hover, .fc-btn:focus-visible { animation: none; }
+@keyframes fc-shake { 0%, 14%, 100% { rotate: 0deg; } 2% { rotate: -9deg; } 4% { rotate: 9deg; } 6% { rotate: -7deg; } 8% { rotate: 7deg; } 10% { rotate: -4deg; } 12% { rotate: 4deg; } }
+
+/* Email menu */
+.fc-mail { position: relative; }
+.fc-menu { position: absolute; right: 68px; bottom: 0; display: grid; gap: 2px; min-width: 210px; padding: 10px; background: #fff; border-radius: 18px; box-shadow: 0 14px 34px rgba(28, 44, 75, 0.3); animation: fc-pop 0.2s ease; }
+.fc-menu p { margin: 0 0 4px; padding: 4px 10px; font: 700 0.72rem var(--font-label, 'DM Sans', sans-serif); letter-spacing: 0.06em; text-transform: uppercase; color: #8b5cf6; }
+.fc-menu a, .fc-menu button { display: block; padding: 10px 12px; font: 600 0.9rem var(--font-label, 'DM Sans', sans-serif); text-align: left; color: #1c2c4b; text-decoration: none; background: none; border: 0; border-radius: 10px; cursor: pointer; word-break: break-all; }
+.fc-menu a:hover, .fc-menu button:hover, .fc-menu a:focus-visible, .fc-menu button:focus-visible { background: #f1ecff; outline: none; }
+.fc-menu button { border-top: 1px solid #eee; border-radius: 0 0 10px 10px; font-size: 0.8rem; color: #5b4bb0; }
+@keyframes fc-pop { from { opacity: 0; transform: translateX(8px); } }
 @media (max-width: 640px) {
+  .fc { touch-action: none; }
+  .fc.left .fc-menu { right: auto; left: 54px; }
   .fc { right: 10px; bottom: 10px; gap: 8px; }
   .fc-btn { width: 44px; height: 44px; border-width: 2px; }
   .fc-btn svg { width: 22px; height: 22px; }
   .fc-tip { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .fc-btn, .fc-btn::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fc-btn, 

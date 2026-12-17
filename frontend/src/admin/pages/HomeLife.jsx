@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, post } from '../../services/api.js'
-import { HomeIcon, ImageIcon, InfoIcon, PlusIcon, TrashIcon, AlertIcon, ArrowUpIcon, ArrowDownIcon, PlayIcon } from '../components/Icons.jsx'
+import { HomeIcon, ImageIcon, InfoIcon, PlusIcon, TrashIcon, AlertIcon, PlayIcon } from '../components/Icons.jsx'
 import SectionHead from '../components/SectionHead.jsx'
 import ImagePicker from '../components/ImagePicker.jsx'
 import VideoSource from '../components/VideoSource.jsx'
@@ -11,7 +11,8 @@ import '../styles/header-settings.css'
 import '../styles/home-hero.css'
 import '../styles/home-advantages.css'
 
-const MAX = 6
+const MAX = 3
+const SLOT = ['Big video', 'Small card (left)', 'Small card (right)']
 
 export default function HomeLife() {
   const [f, setF] = useState(null)
@@ -39,11 +40,6 @@ export default function HomeLife() {
         : <input id={`lf-${key}${i}`} value={f.videos[i][key] ?? ''} onChange={(e) => edit(i, { [key]: e.target.value })} maxLength={max} />}
     </div>
   )
-  const move = (i, d) => {
-    const videos = [...f.videos]
-    ;[videos[i], videos[i + d]] = [videos[i + d], videos[i]]
-    setF({ ...f, videos })
-  }
   const add = () => setF({ ...f, videos: [...f.videos, { theme: 'pink', category: '', title: '', text: '', headline: '', detail: '', tag: '', photo: null, url: '', video: null }] })
 
   async function save(e) {
@@ -88,16 +84,14 @@ export default function HomeLife() {
         </section>
 
         <section className="set-card" style={{ '--i': 1 }}>
-          <SectionHead icon={PlayIcon} color="orange" title="Videos" sub={`Up to ${MAX} videos. The first one is shown big; visitors click the others to switch.`} />
+          <SectionHead icon={PlayIcon} color="orange" title="Videos" sub="Three fixed places: the 1st video is the big one, the 2nd and 3rd are the small cards. They never swap; every video opens in a pop-up." />
           <div className="av-cards">
             {f.videos.map((c, i) => (
               <div className="av-card" key={i}>
                 <div className="av-top">
                   <span className="hs-num">{i + 1}</span>
-                  <b>{c.title || 'New video'}</b>
+                  <b>{SLOT[i]}: {c.title || 'New video'}</b>
                   <div className="av-act">
-                    <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move up"><ArrowUpIcon /></button>
-                    <button type="button" onClick={() => move(i, 1)} disabled={i === f.videos.length - 1} aria-label="Move down"><ArrowDownIcon /></button>
                     <button type="button" className="del" onClick={() => setF({ ...f, videos: f.videos.filter((_, n) => n !== i) })} aria-label="Remove video"><TrashIcon /></button>
                   </div>
                 </div>

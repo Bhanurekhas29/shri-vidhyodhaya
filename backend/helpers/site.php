@@ -62,9 +62,9 @@ function footer_defaults() {
         'email'        => 'shrividhyodhayaschoolvpm@gmail.com',
         'address'      => '12E, Dhanalakshmi Garden, Trichy Main Road, Villupuram, Tamil Nadu',
         'follow_text'  => 'Stay updated with everyday activities, celebrations and workshops by connecting with our community.',
-        'facebook'     => 'https://facebook.com',
-        'instagram'    => 'https://www.instagram.com/shrividhyodhayanps/',
-        'youtube'      => 'https://youtube.com',
+        'facebook'     => 'https://www.facebook.com/share/1EU5vdkdPH/',
+        'instagram'    => 'https://www.instagram.com/svnps.vpm/',
+        'youtube'      => 'https://www.youtube.com/@svnpsvpm',
         'hours_enabled' => true,
         'hours_title'  => 'Campus Hours',
         'hours_line1'  => 'Mon - Fri: 9:00 AM - 4:30 PM',
@@ -227,10 +227,10 @@ function academics_defaults() {
         'flag'       => 'SVPS',
         'btn_text'   => 'Learn More',
         'cars'       => [
-            ['color' => 'pink',   'chip' => 'Early Learning',     'title' => 'Pre-KG',     'photo' => 'library/circle-time-in-preschool.webp', 'text' => 'Preschool learning where children discover the joy of learning through play, exploration and sensory experiences.', 'alt' => 'Young child playing with colourful wooden blocks at a classroom table', 'aria' => 'Learn more about Pre-KG preschool', 'url' => '/courses'],
-            ['color' => 'orange', 'chip' => 'Early Development',  'title' => 'LKG',        'photo' => 'library/cheerful-phonics-lesson-with-flashcards.webp', 'text' => 'Kindergarten learning that builds early language, numeracy and social skills through interactive activities.', 'alt' => 'Teacher and young girl looking at picture cards together in a classroom', 'aria' => 'Learn more about LKG kindergarten', 'url' => '/courses'],
-            ['color' => 'green',  'chip' => 'Growing Confidence', 'title' => 'UKG',        'photo' => 'library/warm-classroom-reading-lesson.webp', 'text' => 'Upper kindergarten that strengthens foundational knowledge, creativity and confidence before primary school.', 'alt' => 'Girl in a blue apron working on a hands-on activity at a classroom table', 'aria' => 'Learn more about UKG kindergarten', 'url' => '/courses'],
-            ['color' => 'blue',   'chip' => 'Primary Education',  'title' => 'Grades 1-5', 'photo' => 'library/life-skills-classroom-learning-activities.webp', 'text' => 'Primary school education that develops academic knowledge, practical skills and critical thinking.', 'alt' => 'Primary students working with science materials at classroom desks', 'aria' => 'Learn more about Grades 1 to 5 primary school', 'url' => '/courses'],
+            ['color' => 'pink',   'chip' => 'Early Learning',     'title' => 'Pre-KG',     'photo' => 'library/circle-time-in-preschool.webp', 'text' => 'Preschool learning where children discover the joy of learning through play, exploration and sensory experiences.', 'alt' => 'Young child playing with colourful wooden blocks at a classroom table', 'aria' => 'Learn more about Pre-KG preschool', 'url' => '/courses?class=prekg'],
+            ['color' => 'orange', 'chip' => 'Early Development',  'title' => 'LKG',        'photo' => 'library/cheerful-phonics-lesson-with-flashcards.webp', 'text' => 'Kindergarten learning that builds early language, numeracy and social skills through interactive activities.', 'alt' => 'Teacher and young girl looking at picture cards together in a classroom', 'aria' => 'Learn more about LKG kindergarten', 'url' => '/courses?class=lkg'],
+            ['color' => 'green',  'chip' => 'Growing Confidence', 'title' => 'UKG',        'photo' => 'library/warm-classroom-reading-lesson.webp', 'text' => 'Upper kindergarten that strengthens foundational knowledge, creativity and confidence before primary school.', 'alt' => 'Girl in a blue apron working on a hands-on activity at a classroom table', 'aria' => 'Learn more about UKG kindergarten', 'url' => '/courses?class=ukg'],
+            ['color' => 'blue',   'chip' => 'Primary Education',  'title' => 'Grades 1-5', 'photo' => 'library/life-skills-classroom-learning-activities.webp', 'text' => 'Primary school education that develops academic knowledge, practical skills and critical thinking.', 'alt' => 'Primary students working with science materials at classroom desks', 'aria' => 'Learn more about Grades 1 to 5 primary school', 'url' => '/courses?class=grade'],
         ],
     ];
 }
@@ -408,8 +408,9 @@ function life_defaults() {
         'heading' => 'Experience the Moments That Make Us *Shine!*',
         'text'    => 'Discover what makes learning at Shri Vidhyodhaya special, from early education and STEM experiences to creative activities that help children develop their interests and abilities.',
         'videos'  => [
-            ['theme' => 'pink', 'category' => 'Infrastructure', 'title' => 'Campus Tour', 'text' => 'Explore our spacious classrooms, activity zones and green outdoor spaces.', 'headline' => 'School Campus & Vibrant Learning Atmosphere', 'detail' => 'Explore our classrooms, learning spaces and everyday activities through a closer look at life on our Villupuram campus.', 'tag' => 'Campus Tour', 'alt' => 'Shri Vidhyodhaya Nursery & Primary School building in Villupuram with a colourful striped front, with a play button for the campus tour video', 'photo' => 'library/school-building-stem-campus.webp', 'url' => ''],
-            ['theme' => 'orange', 'category' => 'Science & Tech', 'title' => 'STEM Expo', 'text' => 'Young minds demonstrate robotics, logic puzzles and scientific experiments at our annual STEM expo.', 'headline' => 'Innowiz: Our Annual STEM Expo', 'detail' => 'Watch our students present robotics, coding and science projects with confidence.', 'tag' => 'STEM Expo', 'alt' => 'Students presenting robotics and science projects at the Innowiz annual STEM expo', 'photo' => 'library/young-inventors-robotics-fair.webp', 'url' => ''],
+            ['theme' => 'pink', 'category' => 'School Life', 'title' => 'Farm Day at School', 'text' => 'Children explore farm life through fun, hands-on activities at our Villupuram campus.', 'headline' => 'Learning Beyond the Classroom', 'detail' => 'Watch our children enjoy Farm Day, where they learn about farm animals and nature through play and hands-on activities.', 'tag' => 'Farm Day', 'alt' => 'Shri Vidhyodhaya children enjoying Farm Day at school, with a play button for the video', 'photo' => 'library/farm-day-celebration-video-cover.webp', 'url' => 'https://youtu.be/Wm5WhhTxyjE'],
+            ['theme' => 'orange', 'category' => 'Science & Tech', 'title' => 'STEM in Action', 'text' => 'Hands-on STEM activities help young minds learn safety, science and problem solving.', 'headline' => 'Fire Safety STEM Activity', 'detail' => 'Watch our children learn fire safety through a fun, hands-on STEM activity at Shri Vidhyodhaya.', 'tag' => 'STEM Activity', 'alt' => 'Children learning fire safety in a STEM activity, with a play button for the video', 'photo' => 'library/fire-safety-stem-activity-video-cover.webp', 'url' => 'https://youtu.be/y3KmOAWLzI0'],
+            ['theme' => 'green', 'category' => 'Celebrations', 'title' => 'Green Day Celebration', 'text' => 'Children learn about nature and greenery through a joyful Green Day at school.', 'headline' => 'Green Day: Growing Love for Nature', 'detail' => 'Watch our children celebrate Green Day and learn to care for plants, nature and the environment.', 'tag' => 'Green Day', 'alt' => 'Children celebrating Green Day at school, with a play button for the video', 'photo' => 'library/green-day-celebration-video-cover.webp', 'url' => 'https://youtu.be/QBgC7jZmLmw'],
         ],
     ];
 }
@@ -571,7 +572,7 @@ function enquiry_form_defaults() {
         'text'       => 'Give your child a nurturing, joyful environment to explore, learn and grow with confidence. We welcome admission enquiries for Pre-KG, LKG, UKG and Grades 1 to 5 at our Villupuram campus. Contact our team to learn more about the programmes and admission process.',
         'features'   => ['Dedicated, warm, and highly trained early childhood educators', 'Holistic STEM, phonics, and activity-driven curriculum', 'Safe, hygienic, and CCTV-monitored Villupuram campus'],
         'desk_label' => 'Direct Admission Desk',
-        'desk_phone' => '+91 94459 00092 • 04146-292092',
+        'desk_phone' => '+91 94459 00092',
         'form_title' => 'Request Admission Information',
         'form_text'  => 'Complete this brief form and our academic counselling team will reach out with the prospectus and fee structure.',
         'programmes' => ['Pre-KG', 'LKG', 'UKG', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5'],
@@ -644,7 +645,7 @@ function legal_defaults() {
                 ['heading' => 'Classes and age', 'text' => 'Admission is offered for Pre-KG, LKG, UKG and Grades 1 to 5. Please contact the admission desk to confirm the age requirement for each class.'],
                 ['heading' => 'Fees and documents', 'text' => 'The fee structure and the list of documents needed are shared by our academic counselling team with the prospectus.'],
                 ['heading' => 'Seat confirmation', 'text' => 'A seat is confirmed only after the school completes the admission process and the required fees are received.'],
-                ['heading' => 'Contact', 'text' => 'Admission desk: +91 94459 00092 or 04146-292092. Campus hours: Monday to Friday, 9:00 AM to 4:30 PM.'],
+                ['heading' => 'Contact', 'text' => 'Admission desk: +91 94459 00092. Campus hours: Monday to Friday, 9:00 AM to 4:30 PM.'],
             ],
         ],
     ];
@@ -669,7 +670,7 @@ function thanks_defaults() {
         'text'       => 'We have received your enquiry for Shri Vidhyodhaya Nursery and Primary School. Our academic counselling team will contact you within 24 hours to guide you through our curriculum, campus visit and admission process.',
         'ref_label'  => 'Application Reference',
         'ref_prefix' => 'SVNPS',
-        'phone'      => '+91 94459 00092 / 04146-292092',
+        'phone'      => '+91 94459 00092',
         'hours'      => 'Mon – Fri: 9:00 AM – 4:30 PM',
         'btn_text'   => 'Explore School Programs',
         'btn_url'    => '/courses',
@@ -816,16 +817,16 @@ const LEADER_COLORS = ['orange', 'teal', 'pink', 'purple', 'blue'];
 function leaders_defaults() {
     return [
         'enabled'   => true,
-        'pill'      => 'Shri Vidhyodhaya',
-        'est_label' => 'Estd. 2026',
-        'est_text'  => 'Excellence',
+        'pill'      => 'Shri Vidhyodhaya Nursery & Primary School',
+        'est_label' => '',
+        'est_text'  => '',
         'eyebrow'   => 'Our Leadership',
         'heading'   => 'Words from *Our Leaders*',
         'text'      => 'Meet the people whose vision, dedication and commitment guide our school community and inspire every young learner.',
         'chip'      => 'Inspiring Young Minds',
         'leaders'   => [
-            ['name' => 'Mr. R. Karthikeyan', 'role' => 'Chairman', 'alt' => 'Portrait of Mr. R. Karthikeyan, Chairman of Shri Vidhyodhaya School, in a dark suit', 'color' => 'orange', 'photo' => 'library/chairman-mr-r-karthikeyan.webp', 'message' => 'Every child carries a spark of curiosity. Our promise is to give that spark a safe, joyful place to grow into confidence and wisdom.'],
-            ['name' => 'Mrs. S. Meenakshi', 'role' => 'Founder', 'alt' => 'Portrait of Mrs. S. Meenakshi, Founder of Shri Vidhyodhaya School, in a maroon saree', 'color' => 'teal', 'photo' => 'library/founder-mrs-s-meenakshi.webp', 'message' => 'Shri Vidhyodhaya was started with a simple dream: a school where children learn with love, explore with courage and shine in their own way.'],
+            ['name' => 'Dr. G. Visvanathan, Ph.D', 'role' => 'Founder · Former Vice Chancellor', 'alt' => 'Portrait of Mrs. S. Meenakshi, Founder of Shri Vidhyodhaya School, in a maroon saree', 'color' => 'teal', 'photo' => 'library/chairman-mr-r-karthikeyan.webp', 'message' => "Education is not merely about acquiring knowledge; it is about nurturing young minds, building strong values, and preparing children to face the future with confidence.\n\nAt Shri Vidhyodhaya Nursery & Primary School, our vision is to create an inspiring learning environment where every child is encouraged to explore, question, discover, and grow. We believe that every child is unique and deserves an education that brings out their individual potential.\n\nWith our commitment to STEM-based education, activity-based learning, creativity, life skills, and moral values, we strive to make learning meaningful, joyful, and relevant to the world around us.\n\nOur motto, \"Paradise of Wisdom,\" reflects our dream of creating a place where knowledge flourishes, curiosity is celebrated, and character is shaped.\n\nWe sincerely thank our parents, teachers, and well-wishers for being part of this journey. Your trust and support inspire us to continually raise the standards of education.\n\nTogether, let us empower every child to dream big, think creatively, and become a responsible global citizen."],
+            ['name' => 'G.V. Thiyagarajan, B.E., MBA', 'role' => 'Chairman · GA Educational and Charitable Trust', 'alt' => 'Portrait of G.V. Thiyagarajan, Chairman of Shri Vidhyodhaya School, in a dark suit', 'color' => 'orange', 'photo' => 'library/chairman-mr-r-karthikeyan.webp', 'message' => "At Shri Vidhyodhaya Nursery & Primary School, our commitment is to provide an education that goes beyond textbooks. We believe in nurturing curious minds, encouraging innovation, building character, and developing essential life skills.\n\nThrough STEM-based and activity-oriented learning, we aim to empower every child with the knowledge, confidence, and values needed to succeed in an ever-changing world.\n\nTogether, let us inspire young minds to dream, discover, and achieve."],
         ],
     ];
 }
@@ -991,8 +992,8 @@ function purpose_defaults() {
         'photo_alt'   => 'Smiling teacher in a saree helping a young girl in a school uniform build with colourful wooden puzzle blocks at a table',
         'photo'       => 'library/joyful-kindergarten-block-building-play.webp',
         'items'       => [
-            $i('yellow', 'bulb',    'Our Vision', 'We nurture curious, confident and independent learners who think creatively, welcome new ideas and develop a passion for discovery and meaningful learning.'),
-            $i('pink',   'compass', 'Our Mission', 'We provide a caring, inclusive and activity-based environment where children build academic foundations, communication skills, creativity and confidence through engaging learning experiences.'),
+            $i('yellow', 'bulb',    'Our Vision', 'To create a world of wisdom for the children by nurturing them on how to implement their gained knowledge.'),
+            $i('pink',   'compass', 'Our Mission', 'We are committed to providing a meaningful, child-centred, activity-based STEM curriculum that builds cognitive, intellectual, social and emotional skills, creating confidence in each child to apply their thoughts and achieve excellence in a dynamic global community.'),
             $i('pink',   'hand',    'Child-Centred Learning', 'We value every child’s interests, abilities and learning pace, offering opportunities to explore ideas, discover strengths and grow with confidence every day.'),
             $i('blue',   'book',    'Through Experience', 'We connect classroom knowledge with the world through hands-on activities, creative exploration and experiences that make learning meaningful and memorable every day.'),
         ],
@@ -1096,15 +1097,15 @@ function social_defaults() {
         'text'      => "Discover our students' creativity, 3D printing experiences and exciting learning activities through our official social media updates.",
         'hashtags'  => ['FutureIs3DPrintedHere', '3DPrinting', 'STEMPoweredSchool', 'ShriVidhyodhaya', 'ParadiseOfWisdom', 'AdmissionsOpen2027'],
         'btn1_text' => 'Watch Reel on Instagram',
-        'btn1_url'  => 'https://www.instagram.com/shrividhyodhayanps/',
+        'btn1_url'  => 'https://www.instagram.com/svnps.vpm/',
         'btn2_text' => 'Visit Our Homepage',
         'btn2_url'  => '/',
-        'handle'    => '@shrividhyodhayanps',
+        'handle'    => '@svnps.vpm',
         'handle_note' => 'Official Instagram Channel • Daily Stories & Updates',
         'body'      => 'Experience the joy of experiential learning! Our featured reel shows young learners experimenting with 3D design software and celebrating their first printed creations.',
         'photo_alt' => 'Students working with 3D design software and a 3D printer in a school lab, shown as an Instagram reel thumbnail with a play button',
         'caption'   => 'Future is 3D Printed Here! Watch our little engineers design the future.',
-        'reel_url'  => '',
+        'reel_url'  => 'https://www.instagram.com/svnps.vpm/',
         'photo'     => 'library/young-inventors-in-the-3d-printing-lab.webp',
     ];
 }
@@ -2014,20 +2015,28 @@ function vm_defaults() {
     return [
         'enabled'        => true,
         'vision_title'   => 'Our Vision',
-        'vision_text'    => 'We nurture curious, confident and independent learners who think creatively, welcome new ideas and develop a passion for discovery and meaningful learning.',
+        'vision_photo'   => 'library/children-exploring-globe-vision.webp',
+        'vision_alt'     => 'Two children exploring a glowing globe with books, a telescope and a light bulb',
+        'vision_text'    => 'To create a world of wisdom for the children by nurturing them on how to implement their gained knowledge.',
         'mission_title'  => 'Our Mission',
-        'mission_text'   => 'We provide a caring, inclusive and activity-based environment where children build academic foundations, communication skills, creativity and confidence through engaging learning experiences.',
+        'mission_photo'  => 'library/children-building-robot-mission.webp',
+        'mission_alt'    => 'Children building a robot with gears, a rocket and a science flask',
+        'mission_text'   => 'We are committed to providing a meaningful, child-centred, activity-based STEM curriculum that builds cognitive, intellectual, social and emotional skills, creating confidence in each child to apply their thoughts and achieve excellence in a dynamic global community.',
     ];
 }
 
 // Saved Vision / Mission settings mixed with the defaults
-function vm_get() {
+function vm_get($url = true) {
     $cfg = vm_defaults();
     $saved = json_decode(settings_get(['about.vm'])['about.vm'] ?? '', true);
     if (is_array($saved)) {
         foreach ($cfg as $k => $v) {
             if (array_key_exists($k, $saved)) $cfg[$k] = $saved[$k];
         }
+    }
+    foreach (['vision_photo', 'mission_photo'] as $k) {
+        if ($cfg[$k] !== '' && !is_file(MEDIA_PATH . '/' . $cfg[$k])) $cfg[$k] = '';
+        if ($url) $cfg[$k] = $cfg[$k] === '' ? null : ['file' => $cfg[$k], 'url' => '/media/' . $cfg[$k]];
     }
     return $cfg;
 }
@@ -2068,8 +2077,8 @@ function faq_defaults() {
         'text'     => 'Straight answers for parents looking for a nursery and primary school in Villupuram.',
         'items'    => [
             $q('Which classes does Shri Vidhyodhaya offer?', 'Shri Vidhyodhaya is a nursery and primary school in Villupuram, offering classes from Pre-KG to Grade 5, including LKG and UKG.'),
-            $q('Where is Shri Vidhyodhaya school located in Villupuram?', 'Our campus is at 12E, Dhanalakshmi Garden, Trichy Main Road, Villupuram, Tamil Nadu. You can call +91 94459 00092 or 04146-292092 to reach the admission desk.'),
-            $q('How do I apply for school admission?', 'Fill in the Request Admission Information form on this page, or call the admission desk on +91 94459 00092 or 04146-292092. Our academic counselling team will contact you with the prospectus and fee structure.'),
+            $q('Where is Shri Vidhyodhaya school located in Villupuram?', 'Our campus is at 12E, Dhanalakshmi Garden, Trichy Main Road, Villupuram, Tamil Nadu. You can call +91 94459 00092 to reach the admission desk.'),
+            $q('How do I apply for school admission?', 'Fill in the Request Admission Information form on this page, or call the admission desk on +91 94459 00092. Our academic counselling team will contact you with the prospectus and fee structure.'),
             $q('What is the admission age for Pre-KG?', 'Please contact our admission desk to confirm the age requirements for Pre-KG and other classes.'),
             $q('What is STEM learning at Shri Vidhyodhaya?', 'STEM stands for Science, Technology, Engineering and Mathematics. Our children learn through hands-on activities, experiments, robotics, coding and 3D printing, which turn curiosity into creativity.'),
             $q('Do you teach coding and 3D printing to young children?', 'Yes. Coding and robotics are part of the Grade 1–2 curriculum, and an introduction to 3D printing is part of the Grade 3–4 curriculum, through interactive, hands-on activities.'),

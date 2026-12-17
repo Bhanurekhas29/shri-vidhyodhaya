@@ -72,7 +72,7 @@ export default function AboutLeaders() {
           <div className="row2">
             <div className="fld">
               <label htmlFor="al-p">Top pill</label>
-              <input id="al-p" value={f.pill} onChange={set('pill')} maxLength={30} />
+              <input id="al-p" value={f.pill} onChange={set('pill')} maxLength={60} />
             </div>
             <div className="fld">
               <label htmlFor="al-e">Eyebrow <span className="opt">(small orange line)</span></label>
@@ -132,15 +132,15 @@ export default function AboutLeaders() {
                     </div>
                     <div className="fld">
                       <label htmlFor={`al-n${i}`}>Name</label>
-                      <input id={`al-n${i}`} value={l.name} onChange={(e) => edit(i, { name: e.target.value })} maxLength={40} />
+                      <input id={`al-n${i}`} value={l.name} onChange={(e) => edit(i, { name: e.target.value })} maxLength={60} />
                     </div>
                     <div className="fld">
                       <label htmlFor={`al-r${i}`}>Role</label>
-                      <input id={`al-r${i}`} value={l.role} onChange={(e) => edit(i, { role: e.target.value })} maxLength={40} />
+                      <input id={`al-r${i}`} value={l.role} onChange={(e) => edit(i, { role: e.target.value })} maxLength={80} />
                     </div>
                     <div className="fld">
                       <label htmlFor={`al-m${i}`}>Message <span className="opt">(shown in a glass card under the photo)</span></label>
-                      <textarea id={`al-m${i}`} rows={3} value={l.message || ''} onChange={(e) => edit(i, { message: e.target.value })} maxLength={400} />
+                      <textarea id={`al-m${i}`} rows={10} value={l.message || ''} onChange={(e) => edit(i, { message: e.target.value })} maxLength={1800} />
                     </div>
                     <div>
                       <span className="av-lbl">Bar colour</span>

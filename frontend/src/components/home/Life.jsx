@@ -11,14 +11,13 @@ function Heading({ text }) {
 
 const PlaySvg = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M8 5.500v13l11-6.500z" /></svg>
 
-// Home "Life at Shri Vidhyodhaya": one big video and a list of small ones
+// Home "Life at Shri Vidhyodhaya": the 1st video is always the big one, the next two are always the small cards (fixed places, nothing swaps)
 export default function Life({ data }) {
-  const [sel, setSel] = useState(0)
-  const [playing, setPlaying] = useState(false)
-  const v = data.videos[sel]
+  const [playing, setPlaying] = useState(-1) // index of the video in the pop-up, -1 = closed
+  const v = data.videos[0]
+  const small = data.videos.slice(1, 3)
 
-  const pick = (i) => { setSel(i); setPlaying(false) }
-  const close = () => setPlaying(false)
+  const close = () => setPlaying(-1)
 
   return (
     <Reveal as="section" className="lfe" aria-label="Life at our school">
@@ -36,7 +35,7 @@ export default function Life({ data }) {
           <div className="lfe-screen" title={v.title}>
             {thumb(v) && <img src={thumb(v)} alt={v.alt || v.title} title={v.title} />}
             {hasVideo(v)
-              ? <button type="button" className="lfe-play" onClick={() => setPlaying(true)} aria-label={`Play ${v.title}`}><PlaySvg /></button>
+              ? <button type="button" className="lfe-play" onClick={() => setPlaying(0)} aria-label={`Play ${v.title}`}><PlaySvg /></button>
               : <span className="lfe-play" aria-hidden="true"><PlaySvg /></span>}
           </div>
           {(v.headline || v.detail) && (
@@ -52,10 +51,10 @@ export default function Life({ data }) {
         </div>
       )}
 
-      {data.videos.length > 1 && (
-        <div className="lfe-list">
-          {data.videos.map((c, i) => (
-            <button type="button" key={i} className={`lfe-card ${c.theme} ${i === sel ? 'on' : ''}`} onClick={() => pick(i)} aria-pressed={i === sel}>
+      {small.length > 0 && (
+        <div className="lfe-list" style={{ "--n": small.length }}>
+          {small.map((c, k) => (
+            <button type="button" key={k} className={`lfe-card ${c.theme}`} onClick={() => hasVideo(c) && setPlaying(k + 1)} aria-label={`Play ${c.title}`}>
               <span className="lfe-th">
                 {thumb(c) && <img src={thumb(c)} alt="" loading="lazy" />}
                 <span className="lfe-mini"><PlaySvg /></span>
@@ -67,7 +66,7 @@ export default function Life({ data }) {
           ))}
         </div>
       )}
-      {playing && <VideoPopup video={v} title={v.title} onClose={close} />}
+      {playing >= 0 && <VideoPopup video={data.videos[playing]} title={data.videos[playing].title} onClose={close} />}
     </Reveal>
   )
 }

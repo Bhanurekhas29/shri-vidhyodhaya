@@ -1,5 +1,5 @@
 /* About "Life & Celebrations" */
-.cel { position: relative; overflow: hidden; padding: clamp(56px, 7vw, 100px) clamp(16px, 4vw, 48px) 0; background: #fff8f2; }
+.cel { position: relative; overflow: hidden; padding: clamp(56px, 7vw, 100px) clamp(16px, 4vw, 48px) clamp(28px, 4vw, 44px); background: #fff8f2; }
 .cel-deco { position: absolute; pointer-events: none; }
 .cel-deco.cloud { top: 80px; left: 12%; width: 70px; height: 30px; border: 2px dotted #9fb6e6; border-radius: 40px; animation: celFloat 7s ease-in-out infinite; }
 .cel-deco.flower { top: 100px; right: 12%; width: 26px; height: 26px; animation: celSpin 12s linear infinite; }

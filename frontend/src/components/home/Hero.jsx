@@ -47,7 +47,7 @@ export default function Hero({ hero }) {
         <h1 style={{ '--d': 1 }}><Heading text={hero.heading} /></h1>
         {hero.text && <p className="hero-text" style={{ '--d': 2 }}>{hero.text}</p>}
         {hero.motto_enabled && hero.motto_text && (
-          <p className="hero-motto" style={{ '--d': 3 }}><SparkIcon /> {hero.motto_label} <b>{hero.motto_text}</b> <i /></p>
+          <p className="hero-motto" style={{ '--d': 3 }}><SparkIcon /> {hero.motto_label} <b>{hero.motto_text}</b></p>
         )}
         <div className="hero-btns" style={{ '--d': 4 }}>
           <SiteLink url={hero.btn1_url} className="hero-btn main">{hero.btn1_text} <ArrowRightIcon /></SiteLink>

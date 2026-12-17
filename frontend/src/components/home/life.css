@@ -36,14 +36,15 @@
 .lfe-pill { flex: none; padding: 8px 18px; border-radius: 999px; background: #fdeaa6; color: #1c2c4b; font: 700 .9rem Poppins, sans-serif; }
 
 /* Small video cards */
-.lfe-list { max-width: 1060px; margin: 36px auto 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.lfe-list { max-width: 1060px; margin: 36px auto 0; display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); gap: 24px; }
 .lfe-card { --c: #e8307a; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 18px; border-radius: 28px; background: #fff; border: 2px solid #e6eaf2; text-align: left; font: inherit; cursor: pointer; transition: transform .25s, border-color .25s, box-shadow .25s; }
 .lfe-card.orange { --c: #f08a0c; } .lfe-card.blue { --c: #2f7bd8; } .lfe-card.green { --c: #3a9a5b; } .lfe-card.purple { --c: #7950c7; }
 .lfe-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(28, 44, 75, .1); }
 .lfe-card.on { border-color: var(--c); box-shadow: 0 10px 26px color-mix(in srgb, var(--c) 25%, transparent); }
-.lfe-th { position: relative; width: 100%; aspect-ratio: 16 / 7; margin-bottom: 12px; overflow: hidden; border-radius: 18px; background: #e9edf5; }
+.lfe-th { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 12px; overflow: hidden; border-radius: 18px; background: #e9edf5; }
 .lfe-th img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.lfe-card:hover .lfe-th img { transform: scale(1.06); }
+.lfe-card:hover .lfe-th img { transform: scale(1.03); }
+/* play button in the centre of the cover */
 .lfe-mini { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); }
 .lfe-mini svg { width: 22px; height: 22px; margin-left: 2px; }
 .lfe-card small { color: var(--c); font: 700 .74rem Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; }

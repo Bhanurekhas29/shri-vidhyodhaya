@@ -43,7 +43,7 @@ foreach (is_array($in['videos'] ?? null) ? $in['videos'] : [] as $n => $c) {
         'tag'      => $clean($c['tag'] ?? '', 20, "Video $no tag"),
     ];
 }
-if (count($videos) > 6) $bad('Keep 6 videos at most');
+if (count($videos) > 3) $bad('Keep 3 videos at most');
 
 settings_set('home.life', json_encode([
     'enabled' => !empty($in['enabled']),

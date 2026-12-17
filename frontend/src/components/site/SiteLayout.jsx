@@ -4,6 +4,7 @@ import { useSite } from '../../services/site.js'
 import SiteHeader from './SiteHeader.jsx'
 import SiteFooter from './SiteFooter.jsx'
 import FloatingContact from './FloatingContact.jsx'
+import { scrollToHash } from './scrollToHash.js'
 
 // Frame for every public page: header on top, page below
 export default function SiteLayout() {
@@ -38,6 +39,26 @@ export default function SiteLayout() {
       link.href = site.brand.favicon
     }
   }, [site, pathname, cls])
+
+  // Links to a section on this same page (like /#enquiry): scroll there and keep correcting while the page settles
+  useEffect(() => {
+    const onClick = (e) => {
+      const a = e.target.closest?.('a[href]')
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return
+      const u = new URL(a.href, window.location.href)
+      if (u.origin !== window.location.origin || !u.hash || u.pathname !== window.location.pathname) return
+      e.preventDefault()
+      window.history.pushState(null, '', u.pathname + u.search + u.hash)
+      scrollToHash(u.hash.slice(1))
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
+
+  // Opening a page with #section in the address: go to that section
+  useEffect(() => {
+    if (window.location.hash) scrollToHash(window.location.hash.slice(1))
+  }, [pathname])
 
   // New page: start at the top
   useEffect(() => {

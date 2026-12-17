@@ -1071,7 +1071,7 @@ function cloc_defaults() {
         'map_card_title' => 'Shri Vidhyodhaya Campus',
         'map_card_text'  => 'Interactive Campus Visits & Tours Available',
         'btn_text'   => 'Get Directions via Google Maps',
-        'map_url'    => 'https://maps.app.goo.gl/6hSKuuXhLtGfCdAo8',
+        'map_url'    => 'https://maps.app.goo.gl/CiThdMq2UrSTQHyA8',
         'map_query'  => 'Dhanalakshmi Garden, Trichy Main Road, Villupuram, Tamil Nadu',
     ];
 }

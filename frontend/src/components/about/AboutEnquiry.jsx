@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { post } from '../../services/api.js'
 import ThankYouPopup from '../site/ThankYouPopup.jsx'
+import { usePhoneGuard } from '../site/phoneGuard.js'
 import Reveal from '../home/Reveal.jsx'
 import './aboutEnquiry.css'
 
@@ -18,10 +19,13 @@ export default function AboutEnquiry({ data, programmes = [] }) {
 
   const set = (key) => (e) => setV({ ...v, [key]: e.target.value })
   // Mobile: only digits; a pasted "+91 98765 43210" or "098765 43210" keeps the 10 digits
+  const guard = usePhoneGuard()
   const setMobile = (e) => {
     let d = e.target.value.replace(/\D/g, '')
     if (d.length === 12 && d.startsWith('91')) d = d.slice(2)
     else if (d.length === 11 && d.startsWith('0')) d = d.slice(1)
+    if (/[^\d+\s()-]/.test(e.target.value)) guard.flash('Only numbers are allowed')
+    if (d.length > 10) guard.flash('Only 10 digits are allowed')
     setV({ ...v, phone: d.slice(0, 10) })
   }
 
@@ -31,10 +35,10 @@ export default function AboutEnquiry({ data, programmes = [] }) {
     if (!v.name.trim()) return setError('Please enter the parent / guardian name')
     if (!v.child_name.trim()) return setError("Please enter your child's name")
     if (!/^\d{10}$/.test(v.phone)) return setError('Please enter a valid 10-digit mobile number')
-    if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return setError('Please enter a valid email address')
+    if (v.email && !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v.email.trim())) return setError('Please enter a valid email address')
     if (!v.class_name) return setError('Please choose a class')
     setSending(true)
-    const res = await post('/enquiries/submit.php', { type: 'admission', ...v })
+    const res = await post('/enquiries/submit.php', { type: 'admission', ...v, phone: `+91 ${v.phone}` })
     setSending(false)
     if (!res.success) return setError(res.message || 'Could not send. Please try again.')
     setThanks({ popup: res.popup, reference: res.reference })
@@ -65,8 +69,9 @@ export default function AboutEnquiry({ data, programmes = [] }) {
                 <label htmlFor="ae-phone">Phone Number <b>*</b></label>
                 <div className="aenq-phone">
                   <span>+91</span>
-                  <input id="ae-phone" type="tel" inputMode="numeric" pattern="[0-9]*" value={v.phone} onChange={setMobile} placeholder="98765 43210" autoComplete="tel-national" />
+                  <input id="ae-phone" type="tel" inputMode="numeric" pattern="[0-9]*" value={v.phone} onChange={setMobile} onKeyDown={guard.onKeyDown} aria-describedby="ae-phone-hint" placeholder="98765 43210" autoComplete="tel-national" />
                 </div>
+                {guard.hint && <p className="aenq-hint" id="ae-phone-hint" role="alert">{guard.hint}</p>}
               </div>
               <div>
                 <label htmlFor="ae-email">Email Address <small>(Optional)</small></label>

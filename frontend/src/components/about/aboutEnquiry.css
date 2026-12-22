@@ -41,3 +41,4 @@
   .aenq-card { border-radius: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .aenq-head, .aenq-card { opacity: 1; transform: none; transition: none; } }
+.aenq-hint { margin: 8px 2px 0; font: 600 .85rem 'DM Sans', sans-serif; color: #b3203f; }

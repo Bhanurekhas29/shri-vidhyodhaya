@@ -20,7 +20,7 @@ a.soc-reel:hover { transform: translateY(-6px) scale(1.02); }
 @keyframes soc-pulse { 50% { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0.3); } }
 .soc-cap { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; display: flex; flex-direction: column; gap: 6px; }
 .soc-cap b { display: inline-flex; align-items: center; gap: 8px; font: 700 0.8rem var(--font-label); }
-.soc-cap b i { display: grid; place-items: center; width: 24px; height: 24px; font: 700 0.62rem var(--font-label); font-style: normal; background: var(--pink); border-radius: 50%; }
+.soc-cap b i { display: grid; place-items: center; width: 24px; height: 24px; font: 700 0.7rem var(--font-label); font-style: normal; background: var(--pink); border-radius: 50%; }
 .soc-cap span { font-size: 0.78rem; line-height: 1.4; }
 
 .soc-who { display: flex; align-items: center; gap: 14px; }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { post } from '../../services/api.js'
 import ThankYouPopup from '../site/ThankYouPopup.jsx'
+import { usePhoneGuard } from '../site/phoneGuard.js'
 import Reveal from './Reveal.jsx'
 import './enquiryForm.css'
 
@@ -10,7 +11,7 @@ const MobileIcon = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 const LandlineIcon = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 10c0-3 3.500-5 8-5s8 2 8 5v1.500h-4.500L14.500 10h-5L8.500 11.500H4zM6 14h12l1.500 5.500h-15zM12 15.500v2M9.500 16.500v1M14.500 16.500v1" /></svg>
 const Send = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3-8zM6 12h8" /></svg>
 
-const EMPTY = { name: '', child_name: '', phone: '', child_age: '', class_name: '', message: '', website: '' }
+const EMPTY = { name: '', child_name: '', phone: '', email: '', child_age: '', class_name: '', message: '', website: '' }
 
 // "Admission Enquiry": text on the left, form on the right (saves into Enquiries).
 // askChildName adds the child's name field (used on the Home page form)
@@ -24,10 +25,13 @@ export default function EnquiryForm({ data, askChildName = false }) {
   // Only digits can be typed (also strips letters when pasting)
   const setDigits = (key, max) => (e) => setV({ ...v, [key]: e.target.value.replace(/\D/g, '').slice(0, max) })
   // Mobile: a pasted "+91 98765 43210" or "098765 43210" keeps just the 10 digits
+  const guard = usePhoneGuard()
   const setMobile = (e) => {
     let d = e.target.value.replace(/\D/g, '')
     if (d.length === 12 && d.startsWith('91')) d = d.slice(2)
     else if (d.length === 11 && d.startsWith('0')) d = d.slice(1)
+    if (/[^\d+\s()-]/.test(e.target.value)) guard.flash('Only numbers are allowed')
+    if (d.length > 10) guard.flash('Only 10 digits are allowed')
     setV({ ...v, phone: d.slice(0, 10) })
   }
   // The desk box can hold several numbers (split by • | / or a comma); each gets its own icon and call link.
@@ -42,11 +46,12 @@ export default function EnquiryForm({ data, askChildName = false }) {
     setError('')
     if (!v.name.trim()) return setError('Please enter the parent / guardian name')
     if (!/^\d{10}$/.test(v.phone)) return setError('Please enter a valid 10-digit mobile number')
+    if (v.email.trim() && !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v.email.trim())) return setError('Please enter a valid email address')
     if (askChildName && !v.child_name.trim()) return setError("Please enter your child's name")
     if (!v.child_age || Number(v.child_age) < 1) return setError("Please enter your child's age in years")
     if (!v.class_name) return setError('Please choose a programme')
     setSending(true)
-    const res = await post('/enquiries/submit.php', { type: 'admission', ...v, child_name: askChildName ? v.child_name : '' })
+    const res = await post('/enquiries/submit.php', { type: 'admission', ...v, phone: `+91 ${v.phone}`, email: v.email.trim(), child_name: askChildName ? v.child_name : '' })
     setSending(false)
     if (!res.success) return setError(res.message || 'Could not send. Please try again.')
     setThanks({ popup: res.popup, reference: res.reference })
@@ -102,13 +107,20 @@ export default function EnquiryForm({ data, askChildName = false }) {
               <div className="enq-row">
                 <div>
                   <label htmlFor="enq-phone">Mobile Number</label>
-                  <input id="enq-phone" type="tel" inputMode="numeric" pattern="[0-9]*" value={v.phone} onChange={setMobile} placeholder="e.g. 9876543210" autoComplete="tel-national" />
+                  <div className="enq-phone">
+                    <span>+91</span>
+                    <input id="enq-phone" type="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength={14} value={v.phone} onChange={setMobile} onKeyDown={guard.onKeyDown} aria-describedby="enq-phone-hint" placeholder="98765 43210" autoComplete="tel-national" />
+                  </div>
+                  {guard.hint && <p className="enq-hint" id="enq-phone-hint" role="alert">{guard.hint}</p>}
                 </div>
                 <div>
                   <label htmlFor="enq-age">Child&apos;s Age</label>
                   <input id="enq-age" inputMode="numeric" pattern="[0-9]*" value={v.child_age} onChange={setDigits('child_age', 2)} placeholder="e.g. 4" maxLength={2} />
                 </div>
               </div>
+
+              <label htmlFor="enq-email">Email Address (Optional)</label>
+              <input id="enq-email" type="email" value={v.email} onChange={set('email')} placeholder="parent@example.com" maxLength={120} autoComplete="email" />
 
               <label htmlFor="enq-prog">Programme Interested In</label>
               <select id="enq-prog" value={v.class_name} onChange={set('class_name')}>

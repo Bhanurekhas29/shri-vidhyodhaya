@@ -47,7 +47,7 @@ export default function Testimonials({ data }) {
         <div className="tst-card">
           <div className="tst-top">
             {data.card_label && <span className="tst-kicker">{data.card_label}</span>}
-            <span className="tst-stars" aria-label={`${cur.stars} out of 5 stars`}>{[1, 2, 3, 4, 5].map((s) => <span key={s} className={s <= cur.stars ? 'on' : ''}><Star /></span>)}</span>
+            <span className="tst-stars" role="img" aria-label={`${cur.stars} out of 5 stars`}>{[1, 2, 3, 4, 5].map((s) => <span key={s} className={s <= cur.stars ? 'on' : ''}><Star /></span>)}</span>
           </div>
           {data.card_title && <h3>{data.card_title}</h3>}
           <span className="tst-q" aria-hidden="true">&ldquo;</span>

@@ -30,6 +30,10 @@
 .enq-card textarea { resize: vertical; min-height: 96px; }
 .enq-card ::placeholder { color: #8f9aa0; }
 .enq-card input:focus, .enq-card select:focus, .enq-card textarea:focus { outline: none; border-color: #1f7a74; background: #fff; }
+.enq-phone { display: flex; align-items: stretch; background: #eff4ed; border: 2px solid transparent; border-radius: 16px; overflow: hidden; transition: border-color .2s, background .2s; }
+.enq-phone:focus-within { background: #fff; border-color: #1f7a74; }
+.enq-phone span { display: grid; place-items: center; flex: none; padding: 0 12px; font: 700 .95rem 'DM Sans', sans-serif; color: #1c2c4b; background: #dfe8dc; }
+.enq-card .enq-phone input { min-width: 0; padding: 17px 10px; background: transparent; border: 0; border-radius: 0; }
 .enq-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .enq-names { align-items: end; }
 .enq-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -75,4 +79,4 @@
   .enq { transition: none; }
   .enq-desk a svg, .enq-deskic svg, .enq-done span { animation: none; }
 }
-
+.enq-hint { margin: 8px 2px 0; font: 600 .85rem 'DM Sans', sans-serif; color: #b3203f; }

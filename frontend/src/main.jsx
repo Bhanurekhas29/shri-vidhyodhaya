@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import './styles/variables.css'
 import './styles/global.css'
+import './styles/mobile-touch.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -49,7 +49,7 @@ a.sh-info:hover { color: var(--pink); }
   .sh-name small { font-size: 0.68rem; }
   .sh-logo { width: 68px; height: 68px; }
 }
-@container (max-width: 900px) {
+@container (max-width: 1020px) {
   .sh-nav, .sh-cta-wrap { display: none; }
   .sh-burger { display: grid; }
   .sh-main .sh-wrap { min-height: 88px; }
@@ -70,7 +70,7 @@ a.sh-info:hover { color: var(--pink); }
   .sh-logo { width: 60px; height: 60px; }
   .sh-brand { gap: 10px; }
   .sh-name b { font-size: 1.05rem; }
-  .sh-name small { font-size: 0.56rem; letter-spacing: 0.06em; }
+  .sh-name small { font-size: 0.7rem; letter-spacing: 0.06em; }
   .sh-sep { display: none; }
   .sh-contact { flex-direction: column; gap: 2px; }
 }

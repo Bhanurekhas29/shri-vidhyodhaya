@@ -8,8 +8,8 @@ function Heading({ text }) {
 
 const StarIcon = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.300l-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.9z" /></svg>
 
-// Link labels for screen readers and search engines
-const LABELS = { prekg: 'Pre-KG programme', lkg: 'LKG class', ukg: 'UKG class', grade: 'Grades 1 to 5 primary classes' }
+// Words added after the visible tab text for screen readers (the label must start with the visible text)
+const SUFFIX = { prekg: 'programme', lkg: 'class', ukg: 'class', grade: 'primary classes' }
 
 // Courses "programme switcher": heading and one tab per class
 export default function Switcher({ data, active, onPick }) {
@@ -29,7 +29,7 @@ export default function Switcher({ data, active, onPick }) {
             key={t.key}
             href={`/courses?class=${t.key}`}
             aria-current={t.key === active ? 'page' : undefined}
-            aria-label={LABELS[t.key]}
+            aria-label={`${t.label} ${SUFFIX[t.key] || ''}`.trim()}
             className={t.key === active ? 'on' : ''}
             onClick={(e) => { e.preventDefault(); onPick(t.key) }}
           >

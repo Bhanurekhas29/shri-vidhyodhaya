@@ -1,0 +1,8 @@
+/* Bigger tap areas on phones (links and buttons were only 18-26px tall) */
+@media (max-width: 700px) {
+  a.sh-info { min-height: 32px; }
+  .stm-go, .nws-more { min-height: 40px; }
+  .sf-link { min-height: 36px; }
+  button.sf-blink { min-height: 36px; padding: 0 4px; }
+  .sf-contact a, .sf-credit a, .cta-contact a, .admo-contact a { display: inline-flex; align-items: center; min-height: 32px; }
+}

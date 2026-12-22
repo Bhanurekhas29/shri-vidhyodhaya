@@ -1,5 +1,5 @@
 /* Courses - Language & Literacy */
-.clt { background: #fff6ec; padding: 76px clamp(20px, 4vw, 48px); }
+.clt { overflow-x: clip; background: #fff6ec; padding: 76px clamp(20px, 4vw, 48px); }
 .clt-in { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 56px; align-items: center; max-width: 1180px; margin: 0 auto; }
 .clt-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; opacity: 0; transform: translateX(-28px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .clt.in .clt-copy { opacity: 1; transform: none; }
@@ -45,6 +45,9 @@
   .clt-in { grid-template-columns: 1fr; gap: 40px; }
   .clt-copy { transform: translateY(24px); }
   .clt-pic { transform: translateY(24px); }
+  /* flipped section: slide up (not sideways) so it never widens the page before it fades in */
+  .clt-flip .clt-copy, .clt-flip .clt-pic { transform: translateY(24px); }
+  .clt-flip.in .clt-copy, .clt-flip.in .clt-pic { transform: none; }
 }
 @media (max-width: 560px) {
   .clt-grid { grid-template-columns: 1fr; }

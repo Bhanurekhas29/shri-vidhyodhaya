@@ -54,7 +54,7 @@
   .cml-vals { top: 4%; right: -4px; gap: 10px; }
   .cml-vals li { width: 66px; height: 66px; }
   .cml-vals svg { width: 18px; height: 18px; }
-  .cml-vals span { font-size: 0.58rem; }
+  .cml-vals span { font-size: 0.7rem; }
   .cml-badge { left: 6px; max-width: 86%; }
   .cml-list li { padding: 16px; gap: 14px; }
 }

@@ -34,7 +34,7 @@
 .gal-chip { position: absolute; top: 14px; right: 14px; max-width: calc(100% - 28px); padding: 6px 14px; overflow: hidden; font: 700 0.7rem var(--font-label); letter-spacing: 0.05em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; color: var(--navy); background: #fde3b4; border-radius: 99px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12); }
 .gal-tabs-class { margin-top: 12px; }
 .gal-tabs-class button.on { background: var(--purple); box-shadow: 0 8px 18px rgba(123, 73, 200, 0.3); }
-.gal-cls { position: absolute; top: 14px; left: 14px; max-width: calc(50% - 20px); padding: 5px 12px; overflow: hidden; font: 700 0.68rem var(--font-label); letter-spacing: 0.04em; text-overflow: ellipsis; white-space: nowrap; color: var(--navy); background: rgba(255, 255, 255, 0.92); border-radius: 99px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12); }
+.gal-cls { position: absolute; top: 14px; left: 14px; max-width: calc(50% - 20px); padding: 5px 12px; overflow: hidden; font: 700 0.72rem var(--font-label); letter-spacing: 0.04em; text-overflow: ellipsis; white-space: nowrap; color: var(--navy); background: rgba(255, 255, 255, 0.92); border-radius: 99px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12); }
 .gal-cap { display: none; position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 16px; font: 600 0.92rem/1.35 var(--font-body); text-align: left; color: #fff; background: linear-gradient(transparent, rgba(20, 28, 48, 0.85)); }
 @media (hover: none) { .gal-cap { display: block; } .gal-ov { display: none; } }
 /* Hover: blurred photo with title, description and a preview hint */
@@ -77,7 +77,7 @@
   .gal-head { padding: 40px 16px 28px; }
   .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .gal-card { border-radius: 22px; }
-  .gal-chip { top: 10px; right: 10px; padding: 5px 10px; font-size: 0.62rem; }
+  .gal-chip { top: 10px; right: 10px; padding: 5px 10px; font-size: 0.7rem; }
   .gal-cap { padding: 30px 12px 12px; font-size: 0.78rem; }
   .gal-lb { gap: 6px; padding: 64px 8px 16px; }
   .gal-lb-nav { position: absolute; bottom: 20px; width: 44px; height: 44px; }

@@ -42,11 +42,18 @@ if ($type === 'admission') {
 if ($email === '' && $phone === '') {
     respond(['success' => false, 'message' => 'Please enter an email or phone number'], 400);
 }
-if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if ($email !== '' && (!filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/\.[A-Za-z]{2,}$/', $email))) {
     respond(['success' => false, 'message' => 'Please enter a valid email'], 400);
 }
-if ($phone !== '' && !preg_match('/^[0-9+\-\s()]{7,20}$/', $phone)) {
-    respond(['success' => false, 'message' => 'Please enter a valid phone number'], 400);
+// Phone: exactly 10 digits (a leading +91 or 0 is allowed) and saved as "+91 9876543210"
+if ($phone !== '') {
+    $digits = preg_replace('/\D/', '', $phone);
+    if (strlen($digits) === 12 && str_starts_with($digits, '91')) $digits = substr($digits, 2);
+    elseif (strlen($digits) === 11 && $digits[0] === '0') $digits = substr($digits, 1);
+    if (!preg_match('/^\d{10}$/', $digits)) {
+        respond(['success' => false, 'message' => 'Please enter a valid 10-digit mobile number'], 400);
+    }
+    $phone = '+91 ' . $digits;
 }
 if (mb_strlen($name) > 100 || mb_strlen($cname) > 100 || mb_strlen($message) > 2000) {
     respond(['success' => false, 'message' => 'Text is too long'], 400);

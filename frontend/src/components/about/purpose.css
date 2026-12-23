@@ -22,7 +22,7 @@
 .prp.in .prp-copy > :nth-child(3) { transition-delay: 0.2s; }
 .prp.in .prp-copy > :nth-child(4) { transition-delay: 0.3s; }
 .prp-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 18px; font: 700 0.78rem var(--font-label); letter-spacing: 0.07em; text-transform: uppercase; color: #b8175a; background: #fde4e8; border-radius: 99px; }
-.prp-pill i { font: italic 600 0.95rem Georgia, 'Times New Roman', serif; letter-spacing: 0; text-transform: none; color: #a85a00; }
+.prp-pill i { font: italic 600 0.95rem Georgia, 'Times New Roman', serif; letter-spacing: 0; text-transform: none; color: #945000; }
 .prp-pill b { font-size: 0.7rem; }
 .prp h2 { margin: 18px 0 14px; font: 700 clamp(1.9rem, 3.6vw, 2.9rem)/1.1 var(--font-heading); letter-spacing: -0.02em; color: var(--navy); }
 .prp h2 em { font-style: normal; color: var(--pink); }

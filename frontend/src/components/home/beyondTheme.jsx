@@ -17,9 +17,9 @@ export const BEYOND_ICONS = {
 // Card colours: swatch is shown in the admin
 export const BEYOND_THEMES = {
   purple: { label: 'Purple', swatch: '#7950c7' },
-  orange: { label: 'Orange', swatch: '#f08a0c' },
-  blue: { label: 'Blue', swatch: '#2f7bd8' },
-  pink: { label: 'Pink', swatch: '#e8307a' },
-  green: { label: 'Green', swatch: '#3a9a5b' },
+  orange: { label: 'Orange', swatch: '#ad5600' },
+  blue: { label: 'Blue', swatch: '#2a6cc0' },
+  pink: { label: 'Pink', swatch: '#d01f68' },
+  green: { label: 'Green', swatch: '#2b7a45' },
   yellow: { label: 'Yellow', swatch: '#e0a800' },
 }

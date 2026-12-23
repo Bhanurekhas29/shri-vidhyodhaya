@@ -12,7 +12,7 @@
 .prp.in .prp-art { opacity: 1; transform: none; }
 .prp-frame { padding: 12px; background: #fff; border-radius: 34px; box-shadow: 0 24px 44px rgba(28, 44, 75, 0.12); }
 .prp-frame img { display: block; width: 100%; aspect-ratio: 1.1; object-fit: cover; border-radius: 24px; }
-.prp-ring { position: absolute; right: -14px; bottom: 6px; width: clamp(90px, 14vw, 150px); aspect-ratio: 1; border: clamp(10px, 1.6vw, 16px) solid #f2a02a; border-radius: 50%; animation: prpSpin 8s ease-in-out infinite; }
+.prp-ring { position: absolute; right: -14px; bottom: 6px; width: clamp(90px, 14vw, 150px); aspect-ratio: 1; border: clamp(10px, 1.6vw, 16px) solid #ad5600; border-radius: 50%; animation: prpSpin 8s ease-in-out infinite; }
 @keyframes prpSpin { 50% { transform: scale(1.08) rotate(20deg); } }
 .prp-dot { position: absolute; left: 4px; bottom: 6px; width: 30px; height: 30px; border: 3px solid var(--pink); border-radius: 50%; background: #fff; animation: prpFloat 5s ease-in-out infinite; }
 
@@ -21,8 +21,8 @@
 .prp.in .prp-copy > :nth-child(2) { transition-delay: 0.1s; }
 .prp.in .prp-copy > :nth-child(3) { transition-delay: 0.2s; }
 .prp.in .prp-copy > :nth-child(4) { transition-delay: 0.3s; }
-.prp-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 18px; font: 700 0.78rem var(--font-label); letter-spacing: 0.07em; text-transform: uppercase; color: var(--pink); background: #fde4e8; border-radius: 99px; }
-.prp-pill i { font: italic 600 0.95rem Georgia, 'Times New Roman', serif; letter-spacing: 0; text-transform: none; color: #e8962a; }
+.prp-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 18px; font: 700 0.78rem var(--font-label); letter-spacing: 0.07em; text-transform: uppercase; color: #b8175a; background: #fde4e8; border-radius: 99px; }
+.prp-pill i { font: italic 600 0.95rem Georgia, 'Times New Roman', serif; letter-spacing: 0; text-transform: none; color: #a85a00; }
 .prp-pill b { font-size: 0.7rem; }
 .prp h2 { margin: 18px 0 14px; font: 700 clamp(1.9rem, 3.6vw, 2.9rem)/1.1 var(--font-heading); letter-spacing: -0.02em; color: var(--navy); }
 .prp h2 em { font-style: normal; color: var(--pink); }

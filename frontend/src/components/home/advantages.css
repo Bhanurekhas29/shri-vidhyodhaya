@@ -31,9 +31,9 @@
 .adv-ico svg { width: 26px; height: 26px; }
 .adv-card:hover .adv-ico { transform: rotate(-10deg) scale(1.12); }
 .adv-card h3 { margin: 0 0 10px; font: 700 clamp(1.25rem, 2vw, 1.55rem)/1.25 var(--font-heading); color: inherit; }
-.adv-card p { flex: 1 0 auto; margin: 0 0 22px; font-size: 0.98rem; line-height: 1.7; opacity: 0.95; }
+.adv-card p { flex: 1 0 auto; margin: 0 0 22px; font-size: 0.98rem; line-height: 1.7; }
 .adv-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding: 12px 26px; font: 700 0.95rem var(--font-body); color: var(--c); background: #fff; border-radius: 99px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12); transition: transform 0.25s, box-shadow 0.25s; }
-.adv-card.yellow .adv-btn { color: #b87f00; }
+.adv-card.yellow .adv-btn { color: #8a5f00; }
 .adv-btn svg { width: 16px; height: 16px; transition: transform 0.25s; }
 .adv-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 20px rgba(0, 0, 0, 0.18); }
 .adv-btn:hover svg { transform: translateX(4px); }

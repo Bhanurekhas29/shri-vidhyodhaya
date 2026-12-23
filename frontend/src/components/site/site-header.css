@@ -28,14 +28,14 @@ a.sh-info:hover { color: var(--pink); }
 /* Menu */
 .sh-nav { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3cqw, 40px); flex: 1; }
 .sh-link { white-space: nowrap; position: relative; padding: 8px 2px; font-family: var(--font-label); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.02em; color: var(--purple); transition: color 0.2s; }
-.sh-link:hover { color: #f28c28; }
-.sh-link.active { color: #f28c28; font-weight: 800; }
+.sh-link:hover { color: #ad5600; }
+.sh-link.active { color: #ad5600; font-weight: 800; }
 
 /* Button */
 .sh-cta { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; font-family: var(--font-label); font-weight: 700; font-size: 1rem; color: #fff; background: var(--orange); border-radius: 12px; box-shadow: 0 8px 20px rgba(216, 120, 72, 0.32); transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; white-space: nowrap; }
 .sh-cta svg { width: 18px; height: 18px; transition: transform 0.25s ease; }
 .sh-cta::after { content: ''; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent); transform: skewX(-20deg); }
-.sh-cta:hover { background: #c96a3d; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(216, 120, 72, 0.42); }
+.sh-cta:hover { background: #9c4f2c; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(216, 120, 72, 0.42); }
 .sh-cta:hover::after { left: 130%; transition: left 0.7s ease; }
 .sh-cta:hover svg { transform: translateX(4px); }
 

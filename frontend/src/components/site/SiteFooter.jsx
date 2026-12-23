@@ -18,7 +18,7 @@ function wavePath(seg, amp, base) {
 // Brand-coloured social icons
 const SOCIAL = {
   facebook: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877f2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.900V12h3.400l-.5 3.500h-2.900v8.400A12 12 0 0 0 24 12z" /></svg>,
-  instagram: <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#f9a03c" /><stop offset=".5" stopColor="#e8307a" /><stop offset="1" stopColor="#7950c7" /></linearGradient></defs><g fill="none" stroke="url(#ig)" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /></g><circle cx="17.500" cy="6.500" r="1.300" fill="#e8307a" /></svg>,
+  instagram: <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#f9a03c" /><stop offset=".5" stopColor="#d01f68" /><stop offset="1" stopColor="#7950c7" /></linearGradient></defs><g fill="none" stroke="url(#ig)" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /></g><circle cx="17.500" cy="6.500" r="1.300" fill="#d01f68" /></svg>,
   youtube: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0000" d="M23.500 6.200a3 3 0 0 0-2.100-2.100C19.500 3.600 12 3.600 12 3.600s-7.500 0-9.400.5A3 3 0 0 0 .5 6.200C0 8.100 0 12 0 12s0 3.900.5 5.800a3 3 0 0 0 2.100 2.100c1.900.5 9.400.5 9.400.5s7.500 0 9.400-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-5.800.5-5.800s0-3.900-.5-5.800z" /><path fill="#fff" d="M9.600 15.600V8.400l6.200 3.600z" /></svg>,
 }
 

@@ -9,12 +9,12 @@
 
 .jy-in { position: relative; max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: 1fr 400px 1fr; gap: 40px; align-items: center; }
 .jy-in.two { grid-template-columns: 1fr 400px; justify-content: center; }
-.jy-label { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 9px 18px; border-radius: 999px; background: #fff; border: 1.500px solid #f9d4e2; color: #e8307a; font: 700 .78rem/1 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.jy-label { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 9px 18px; border-radius: 999px; background: #fff; border: 1.500px solid #f9d4e2; color: #d01f68; font: 700 .78rem/1 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .jy-label svg { width: 20px; height: 20px; }
 .jy-copy h2 { margin: 0 0 18px; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.12; }
-.jy-copy h2 em { font-style: normal; color: #e8307a; display: block; }
+.jy-copy h2 em { font-style: normal; color: #d01f68; display: block; }
 .jy-text { margin: 0 0 28px; max-width: 460px; color: #3e4960; font-size: 1.1rem; line-height: 1.75; }
-.jy-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 34px; border-radius: 999px; background: #e8307a; color: #fff; text-decoration: none; font: 600 1.05rem Poppins, sans-serif; box-shadow: 0 10px 22px rgba(232, 48, 122, .3); transition: transform .2s, box-shadow .2s; }
+.jy-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 34px; border-radius: 999px; background: #d01f68; color: #fff; text-decoration: none; font: 600 1.05rem Poppins, sans-serif; box-shadow: 0 10px 22px rgba(232, 48, 122, .3); transition: transform .2s, box-shadow .2s; }
 .jy-btn svg { width: 20px; height: 20px; transition: transform .2s; }
 .jy-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(232, 48, 122, .4); }
 .jy-btn:hover svg { transform: translateX(4px); }

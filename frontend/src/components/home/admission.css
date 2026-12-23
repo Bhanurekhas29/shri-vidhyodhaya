@@ -1,7 +1,7 @@
 /* Home: Admissions Open banner */
 .admo { background: #fff3e1; padding: 80px 20px; opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .admo.in { opacity: 1; transform: none; }
-.admo-card { position: relative; max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; padding: 56px 64px; border-radius: 44px; background: #ff4b3a; border: 5px solid #fff; box-shadow: 0 24px 50px rgba(255, 75, 58, .25); overflow: hidden; color: #fff; }
+.admo-card { position: relative; max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; padding: 56px 64px; border-radius: 44px; background: #d93a2b; border: 5px solid #fff; box-shadow: 0 24px 50px rgba(255, 75, 58, .25); overflow: hidden; color: #fff; }
 .admo-star { position: absolute; width: 24px; height: 24px; background: #fdbd3c; clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 36%); animation: admo-tw 3s ease-in-out infinite; }
 .admo-star.s1 { top: 26px; left: 30px; } .admo-star.s2 { bottom: 26px; left: 50px; animation-delay: -1s; } .admo-star.s3 { top: 18px; right: 36px; animation-delay: -2s; }
 @keyframes admo-tw { 50% { transform: scale(1.3) rotate(15deg); } }
@@ -11,7 +11,7 @@
 .admo-owl { position: absolute; left: 10px; bottom: 2px; width: 40px; height: 48px; animation: admo-hop 2.4s ease-in-out infinite; }
 @keyframes admo-hop { 50% { transform: translateY(-6px) rotate(-4deg); } }
 .admo-copy h2 { margin: 0 0 18px; color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; }
-.admo-copy h2 em { font-style: normal; color: #ffc93c; }
+.admo-copy h2 em { font-style: normal; color: #ffefb0; }
 .admo-text { margin: 0 0 22px; max-width: 560px; font-size: 1.12rem; line-height: 1.7; }
 .admo-ticks { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; }
 .admo-ticks li { display: inline-flex; align-items: center; gap: 10px; font-size: 1.05rem; }
@@ -22,7 +22,7 @@
 .admo-b2 { border: 2.500px solid #fff; color: #fff; }
 .admo-b1 svg, .admo-b2 svg { width: 22px; height: 22px; }
 .admo-b1:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0, 0, 0, .22); }
-.admo-b2:hover { transform: translateY(-3px); background: #fff; color: #ff4b3a; }
+.admo-b2:hover { transform: translateY(-3px); background: #fff; color: #d93a2b; }
 
 .admo-pic { position: relative; z-index: 1; justify-self: center; width: 100%; max-width: 440px; padding: 40px 0 36px; }
 .admo-blob { aspect-ratio: 1 / 1.05; overflow: hidden; border-radius: 40% 60% 38% 62% / 38% 36% 64% 62%; background: #f4ede0; border: 3px solid #7ee0d0; box-shadow: 14px 14px 0 rgba(255, 244, 225, .9); animation: admo-morph 9s ease-in-out infinite; }

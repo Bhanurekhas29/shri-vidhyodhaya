@@ -17,11 +17,11 @@ export const ADV_ICONS = {
 
 // Card colours: background and the text colour that reads well on it
 export const ADV_COLORS = {
-  pink: { label: 'Pink', bg: '#ec2f77' },
+  pink: { label: 'Pink', bg: '#d01f68' },
   yellow: { label: 'Yellow', bg: '#f6c90e' },
-  teal: { label: 'Teal', bg: '#139aa8' },
-  green: { label: 'Green', bg: '#60a848' },
+  teal: { label: 'Teal', bg: '#0e7f8b' },
+  green: { label: 'Green', bg: '#3f7f2c' },
   purple: { label: 'Purple', bg: '#7950c7' },
-  orange: { label: 'Orange', bg: '#e8861a' },
+  orange: { label: 'Orange', bg: '#ad5600' },
   blue: { label: 'Navy', bg: '#1c2c4b' },
 }

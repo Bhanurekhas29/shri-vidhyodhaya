@@ -2,7 +2,7 @@
 .ccu { max-width: 1440px; margin: 0 auto; padding: 70px clamp(20px, 4vw, 48px) 80px; scroll-margin-top: 90px; }
 .ccu-head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; margin-bottom: 44px; opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .ccu.in .ccu-head { opacity: 1; transform: none; }
-.ccu-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 18px; font: 700 0.78rem var(--font-label); letter-spacing: 0.06em; text-transform: uppercase; color: #2f6fd0; background: #e8f1ff; border: 1px solid #cfe0fa; border-radius: 99px; }
+.ccu-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 18px; font: 700 0.78rem var(--font-label); letter-spacing: 0.06em; text-transform: uppercase; color: #2a62bd; background: #e8f1ff; border: 1px solid #cfe0fa; border-radius: 99px; }
 .ccu-pill svg { width: 16px; height: 16px; }
 .ccu-head h2 { max-width: 760px; margin: 0; font-size: clamp(1.8rem, 3.8vw, 2.6rem); line-height: 1.2; color: var(--navy); }
 .ccu-head h2 em { font-style: normal; color: var(--pink); }
@@ -18,8 +18,8 @@
 .ccu-ic { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 40px; height: 40px; color: var(--tc); background: #fff; border-radius: 50%; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18); }
 .ccu-ic svg { width: 20px; height: 20px; }
 .ccu-card h3 { margin: 20px 12px 0; font-size: 1.25rem; color: #fff; }
-.ccu-card p { margin: 10px 12px 0; font-size: 0.95rem; line-height: 1.65; color: rgba(255, 255, 255, 0.88); }
-.ccu-card small { margin: auto 12px 0; padding: 7px 16px; font: 700 0.76rem var(--font-label); background: rgba(255, 255, 255, 0.22); border-radius: 99px; }
+.ccu-card p { margin: 10px 12px 0; font-size: 0.95rem; line-height: 1.65; color: #fff; }
+.ccu-card small { margin: auto 12px 0; padding: 7px 16px; font: 700 0.76rem var(--font-label); background: rgba(0, 0, 0, 0.18); border-radius: 99px; }
 .ccu-card p + small { margin-top: 18px; }
 
 @media (max-width: 960px) {

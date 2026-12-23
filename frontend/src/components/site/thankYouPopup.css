@@ -21,7 +21,7 @@
 .typ-info svg { flex: none; width: 17px; height: 17px; color: #2f7a5a; }
 .typ-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
 .typ-go, .typ-close { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 26px; font: 700 0.95rem var(--font-label); border: 0; border-radius: 99px; cursor: pointer; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
-.typ-go { color: #fff; background: #d87848; box-shadow: 0 10px 22px rgba(216, 120, 72, 0.35); }
+.typ-go { color: #fff; background: #b05a33; box-shadow: 0 10px 22px rgba(216, 120, 72, 0.35); }
 .typ-go:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(216, 120, 72, 0.45); }
 .typ-close { color: var(--navy); background: #e9efe9; }
 .typ-close:hover { background: #dce6dd; }

@@ -3,19 +3,19 @@
 .nws.in { opacity: 1; transform: none; }
 .nws-blob { position: absolute; top: -26px; right: 0; width: 30px; height: 30px; border-radius: 50% 50% 50% 8px; background: #f8c9de; animation: nws-spin 9s linear infinite; }
 @keyframes nws-spin { to { transform: rotate(360deg); } }
-.nws-label { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 8px 16px; border-radius: 999px; background: #fff8e1; border: 1px solid #f6e3a0; color: #d98a00; font: 700 .78rem/1 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.nws-label { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 8px 16px; border-radius: 999px; background: #fff8e1; border: 1px solid #f6e3a0; color: #ad5600; font: 700 .78rem/1 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .nws-label svg { width: 18px; height: 18px; }
 .nws h2 { margin: 0 0 14px; font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.12; }
 .nws-text { margin: 0 0 26px; color: #4b5568; font-size: 1.05rem; line-height: 1.7; }
 
 .nws-list { display: grid; gap: 20px; }
-.nws-card { --c: #f4b400; --bg: #fff8e6; --tg: #fde9a6; display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; padding: 20px; border-radius: 28px; background: var(--bg); border: 2px solid var(--tg); opacity: 0; transform: translateX(26px); transition: opacity .6s ease var(--d), transform .6s ease var(--d), box-shadow .25s; }
+.nws-card { --c: #ad5600; --bg: #fff8e6; --tg: #fde9a6; display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; padding: 20px; border-radius: 28px; background: var(--bg); border: 2px solid var(--tg); opacity: 0; transform: translateX(26px); transition: opacity .6s ease var(--d), transform .6s ease var(--d), box-shadow .25s; }
 .nws.in .nws-card { opacity: 1; transform: none; }
 .nws.in .nws-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px color-mix(in srgb, var(--c) 22%, transparent); }
 .nws-card.purple { --c: #7950c7; --bg: #f7f2fe; --tg: #e3d6f8; }
-.nws-card.green { --c: #3a9a5b; --bg: #effaf2; --tg: #bfe8cb; }
-.nws-card.blue { --c: #2f7bd8; --bg: #eef5ff; --tg: #c6dcf8; }
-.nws-card.pink { --c: #e8307a; --bg: #fff0f6; --tg: #f9cadd; }
+.nws-card.green { --c: #2b7a45; --bg: #effaf2; --tg: #bfe8cb; }
+.nws-card.blue { --c: #2a6cc0; --bg: #eef5ff; --tg: #c6dcf8; }
+.nws-card.pink { --c: #d01f68; --bg: #fff0f6; --tg: #f9cadd; }
 .nws-card img { width: 150px; height: 130px; object-fit: cover; border-radius: 18px; box-shadow: 0 6px 14px rgba(28, 44, 75, .12); }
 .nws-tag { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--tg); color: #1c2c4b; font: 700 .72rem Manrope, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
 .nws-card h3 { margin: 8px 0 6px; font-size: 1.45rem; }

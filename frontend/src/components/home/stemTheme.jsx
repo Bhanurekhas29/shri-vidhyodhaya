@@ -15,9 +15,9 @@ export const STEM_ICONS = {
 
 // Card themes: the colour shown on the admin swatch
 export const STEM_THEMES = {
-  yellow: { label: 'Orange', swatch: '#f08a0c' },
-  blue: { label: 'Blue', swatch: '#2f7bd8' },
-  pink: { label: 'Pink', swatch: '#e8307a' },
-  green: { label: 'Green', swatch: '#3a9a5b' },
+  yellow: { label: 'Orange', swatch: '#ad5600' },
+  blue: { label: 'Blue', swatch: '#2a6cc0' },
+  pink: { label: 'Pink', swatch: '#d01f68' },
+  green: { label: 'Green', swatch: '#2b7a45' },
   purple: { label: 'Purple', swatch: '#7950c7' },
 }

@@ -16,9 +16,9 @@ export const CAMPUS_ICONS = {
 
 // Box colours: swatch is shown in the admin
 export const CAMPUS_THEMES = {
-  yellow: { label: 'Orange', swatch: '#f08a0c' },
-  green: { label: 'Green', swatch: '#3a9a5b' },
-  blue: { label: 'Blue', swatch: '#2f7bd8' },
-  pink: { label: 'Pink', swatch: '#e8307a' },
+  yellow: { label: 'Orange', swatch: '#ad5600' },
+  green: { label: 'Green', swatch: '#2b7a45' },
+  blue: { label: 'Blue', swatch: '#2a6cc0' },
+  pink: { label: 'Pink', swatch: '#d01f68' },
   purple: { label: 'Purple', swatch: '#7950c7' },
 }

@@ -11,7 +11,7 @@ function Heading({ text }) {
 const Owl = () => (
   <svg className="admo-owl" viewBox="0 0 48 56" aria-hidden="true">
     <path d="M24 2l14 6-14 6L10 8z" fill="#1c2c4b" />
-    <ellipse cx="24" cy="32" rx="17" ry="20" fill="#2f6fd0" />
+    <ellipse cx="24" cy="32" rx="17" ry="20" fill="#2a62bd" />
     <ellipse cx="24" cy="38" rx="10" ry="12" fill="#fbe3b0" />
     <circle cx="16" cy="25" r="7.500" fill="#fff" /><circle cx="32" cy="25" r="7.500" fill="#fff" />
     <circle cx="16" cy="26" r="3.500" fill="#1c2c4b" /><circle cx="32" cy="26" r="3.500" fill="#1c2c4b" />

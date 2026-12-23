@@ -12,7 +12,7 @@
 .abh-tags span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; font: 700 0.74rem var(--font-label); letter-spacing: 0.06em; text-transform: uppercase; border-radius: 99px; }
 .abh-tags svg { width: 15px; height: 15px; }
 .abh-tags .blue { color: #2f5fc4; background: #e4ecfb; }
-.abh-tags .orange { color: #b8641f; background: #fbe6c8; }
+.abh-tags .orange { color: #8f4a0c; background: #fbe6c8; }
 
 .abh h1 { margin: 18px 0 18px; font: 700 clamp(2.1rem, 4.6vw, 3.5rem)/1.12 var(--font-heading); letter-spacing: -0.015em; color: var(--navy); }
 .abh h1 em { font-style: normal; color: var(--pink); }

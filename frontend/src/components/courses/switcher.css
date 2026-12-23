@@ -3,7 +3,7 @@
 .csw-head { display: flex; flex-direction: column; align-items: center; gap: 16px; opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .csw.in .csw-head { opacity: 1; transform: none; }
 .csw-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 20px; font: 700 0.78rem var(--font-label); letter-spacing: 0.07em; text-transform: uppercase; color: var(--purple); background: #efe9fb; border: 1px solid #e1d6f7; border-radius: 99px; }
-.csw-pill svg { width: 14px; height: 14px; color: #f2a02a; }
+.csw-pill svg { width: 14px; height: 14px; color: #ad5600; }
 .csw-head .csw-title { display: block; margin: 0; font-weight: 700; font-family: var(--font-heading, inherit); font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.15; color: var(--navy); }
 .csw-head .csw-title em { font-style: normal; color: var(--pink); }
 .csw-text { max-width: 640px; margin: 0; color: #5b6478; line-height: 1.7; }

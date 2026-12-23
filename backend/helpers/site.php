@@ -1819,7 +1819,7 @@ function gallery_defaults() {
     $p = fn($photo, $tag, $title, $text, $cat) => ['photo' => 'library/' . $photo . '.webp', 'tag' => $tag, 'title' => $title, 'text' => $text, 'category' => $cat];
     return [
         'enabled'   => true,
-        'label'     => 'Our Academic Programmes',
+        'label'     => 'Our Photo Gallery',
         'heading'   => 'Our School *Gallery*',
         'tagline'   => 'Moments of Learning, Creativity & Joy',
         'text'      => 'Explore the special moments, joyful celebrations, creative activities, and memorable experiences of our little learners at Shri Vidhyodhaya Nursery & Primary School.',

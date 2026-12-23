@@ -2,7 +2,7 @@
 .cex { background: linear-gradient(#fdf1f4, #f3f8fc); padding: 76px clamp(20px, 4vw, 48px); }
 .cex-head { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 760px; margin: 0 auto 44px; text-align: center; opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .cex.in .cex-head { opacity: 1; transform: none; }
-.cex-pill { margin: 0; padding: 8px 18px; font: 700 0.78rem var(--font-label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue, #2f6fd0); background: #fff; border: 1px solid #d9e6fa; border-radius: 99px; }
+.cex-pill { margin: 0; padding: 8px 18px; font: 700 0.78rem var(--font-label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue, #2a62bd); background: #fff; border: 1px solid #d9e6fa; border-radius: 99px; }
 .cex-head h2 { margin: 0; font-size: clamp(1.9rem, 3.8vw, 2.7rem); line-height: 1.15; color: var(--navy); }
 .cex-head h2 em { font-style: normal; color: var(--pink); }
 .cex-tag { margin: 0; font: 700 1rem var(--font-label); color: var(--pink); }

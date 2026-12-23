@@ -17,11 +17,11 @@ export const GROW_ICONS = {
 
 // Card colours: swatch is shown in the admin
 export const GROW_THEMES = {
-  pink: { label: 'Pink', swatch: '#ee2f78' },
-  yellow: { label: 'Yellow', swatch: '#ebbe14' },
-  green: { label: 'Green', swatch: '#28b958' },
-  teal: { label: 'Teal', swatch: '#159fae' },
+  pink: { label: 'Pink', swatch: '#d01f68' },
+  yellow: { label: 'Yellow', swatch: '#946a00' },
+  green: { label: 'Green', swatch: '#1b7d3c' },
+  teal: { label: 'Teal', swatch: '#0e7f8b' },
   purple: { label: 'Purple', swatch: '#7950c7' },
-  orange: { label: 'Orange', swatch: '#f08a0c' },
+  orange: { label: 'Orange', swatch: '#ad5600' },
   blue: { label: 'Blue', swatch: '#2f6fd8' },
 }

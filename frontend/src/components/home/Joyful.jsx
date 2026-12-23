@@ -10,7 +10,7 @@ function Heading({ text }) {
 
 // Leaves and flowers placed around a circle (drawn once, not random)
 const LEAVES = Array.from({ length: 28 }, (_, i) => i)
-const FLOWERS = [[0, '#e8307a'], [72, '#f5a623'], [150, '#3a8fe0'], [215, '#f5a623'], [290, '#3a8fe0']]
+const FLOWERS = [[0, '#d01f68'], [72, '#f5a623'], [150, '#3a8fe0'], [215, '#f5a623'], [290, '#3a8fe0']]
 const at = (deg, r) => [200 + r * Math.sin((deg * Math.PI) / 180), 200 - r * Math.cos((deg * Math.PI) / 180)]
 
 function Wreath() {
@@ -51,7 +51,7 @@ function Scene() {
       <path d="M240 186h10l29 138H213z" fill="#fff7ea" stroke="#dbc0ae" strokeWidth="1.500" />
       <path d="M246 302Q262 340 284 378" fill="none" stroke="#f8dfb8" strokeWidth="15" strokeLinecap="round" />
       <rect x="237" y="279" width="17" height="25" rx="8.500" fill="#7b3b17" />
-      <circle cx="230" cy="332" r="4.500" fill="#3a8ee0" /><circle cx="213" cy="341" r="4" fill="#e8407a" /><circle cx="301" cy="339" r="4.500" fill="#e8407a" /><circle cx="314" cy="351" r="4" fill="#ffc23d" />
+      <circle cx="230" cy="332" r="4.500" fill="#3a8ee0" /><circle cx="213" cy="341" r="4" fill="#d01f68" /><circle cx="301" cy="339" r="4.500" fill="#d01f68" /><circle cx="314" cy="351" r="4" fill="#ffc23d" />
       {/* Pinwheel: two thin arms with four blades, slightly tilted like the design */}
       <path d="M231 186a14 14 0 0 1 28 0z" fill="#e0894a" stroke="#a85a25" strokeWidth="1.500" />
       <g transform="rotate(-4 245 185)">

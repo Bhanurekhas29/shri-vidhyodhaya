@@ -62,9 +62,13 @@ function footer_defaults() {
         'email'        => 'shrividhyodhayaschoolvpm@gmail.com',
         'address'      => '12E, Dhanalakshmi Garden, Trichy Main Road, Villupuram, Tamil Nadu',
         'follow_text'  => 'Stay updated with everyday activities, celebrations and workshops by connecting with our community.',
-        'facebook'     => 'https://www.facebook.com/share/1EU5vdkdPH/',
-        'instagram'    => 'https://www.instagram.com/svnps.vpm/',
-        'youtube'      => 'https://www.youtube.com/@svnpsvpm',
+        // Social pages: a row with an empty link stays in the admin but is hidden on the website
+        'socials'      => [
+            ['label' => 'Facebook',        'url' => 'https://www.facebook.com/share/1EU5vdkdPH/'],
+            ['label' => 'Instagram',       'url' => 'https://www.instagram.com/svnps.vpm/'],
+            ['label' => 'YouTube',         'url' => 'https://www.youtube.com/@svnpsvpm'],
+            ['label' => 'Google Business', 'url' => ''],
+        ],
         'hours_enabled' => true,
         'hours_title'  => 'Campus Hours',
         'hours_line1'  => 'Mon - Fri: 9:00 AM - 4:30 PM',
@@ -85,6 +89,12 @@ function footer_get() {
     if (is_array($saved)) {
         foreach ($cfg as $k => $v) {
             if (array_key_exists($k, $saved)) $cfg[$k] = $saved[$k];
+        }
+        // Footers saved earlier had three fixed links: carry them into the list
+        if (!isset($saved['socials'])) {
+            foreach (['facebook', 'instagram', 'youtube'] as $i => $k) {
+                if (array_key_exists($k, $saved)) $cfg['socials'][$i]['url'] = $saved[$k];
+            }
         }
     }
     return $cfg;

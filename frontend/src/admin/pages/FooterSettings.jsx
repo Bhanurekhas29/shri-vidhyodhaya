@@ -109,18 +109,15 @@ export default function FooterSettings() {
         </section>
 
         <section className="set-card" style={{ '--i': 3 }}>
-          <SectionHead icon={ShareIcon} color="orange" title="Follow us" sub="Leave a social link empty to hide its icon." />
+          <SectionHead icon={ShareIcon} color="orange" title="Follow us" sub="A link left empty is not shown on the website." />
           <div className="fld">
             <label htmlFor="f-follow">Short text</label>
             <textarea id="f-follow" rows={3} value={f.follow_text} onChange={set('follow_text')} maxLength={220} />
           </div>
-          <div className="fs-social">
-            {[['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube']].map(([k, name]) => (
-              <div className="fld" key={k}>
-                <label htmlFor={`f-${k}`}>{name} link</label>
-                <input id={`f-${k}`} value={f[k]} onChange={set(k)} placeholder={`https://${k}.com/...`} />
-              </div>
-            ))}
+          <div className="fld">
+            <label>Social links <span className="opt">(title and link, up to 10)</span></label>
+            <LinkList rows={f.socials} max={10} onChange={(socials) => setF({ ...f, socials })} namePh="Title, e.g. WhatsApp" urlPh="https://..." />
+            <span className="hint">The icon follows the link: Google Business, Facebook, Instagram, YouTube, WhatsApp (https://wa.me/91…), X or LinkedIn.</span>
           </div>
         </section>
 

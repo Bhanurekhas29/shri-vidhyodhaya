@@ -48,13 +48,17 @@ $list = function ($key, $max, $name) use ($in, $bad, $linkOk) {
 $links  = $list('links', 8, 'Quick links');
 $bottom = $list('bottom_links', 4, 'Bottom links');
 
-// Social pages: optional, full https address
-$social = [];
-foreach (['facebook', 'instagram', 'youtube'] as $k) {
-    $u = trim($in[$k] ?? '');
-    if ($u !== '' && !preg_match('~^https://[^\s<>"]+$~', $u)) $bad(ucfirst($k) . ' link must start with https://');
-    $social[$k] = $u;
+// Social pages: a title and an optional https link (empty link = hidden on the website)
+$socials = [];
+foreach (is_array($in['socials'] ?? null) ? $in['socials'] : [] as $row) {
+    $label = clean_text($row['label'] ?? '');
+    $url   = trim($row['url'] ?? '');
+    if ($label === '' && $url === '') continue;
+    if ($label === '' || mb_strlen($label) > 30) $bad('Social pages: each link needs a title of 1 to 30 characters');
+    if ($url !== '' && !preg_match('~^https://[^\s<>"]+$~', $url)) $bad("Social pages: link for \"$label\" must start with https://");
+    $socials[] = ['label' => $label, 'url' => $url];
 }
+if (count($socials) > 10) $bad('Social pages: at most 10 links');
 
 $hoursOn = !empty($in['hours_enabled']);
 $hTitle  = $text('hours_title', 30, 'Hours heading');
@@ -72,7 +76,7 @@ if ($tourOn) {
 
 settings_set('footer.config', json_encode([
     'about' => $about, 'links' => $links, 'phone' => $phone, 'email' => $email, 'address' => $address,
-    'follow_text' => $follow, 'facebook' => $social['facebook'], 'instagram' => $social['instagram'], 'youtube' => $social['youtube'],
+    'follow_text' => $follow, 'socials' => $socials,
     'hours_enabled' => $hoursOn, 'hours_title' => $hTitle, 'hours_line1' => $h1, 'hours_line2' => $h2,
     'tour_enabled' => $tourOn, 'tour_text' => $tourText, 'tour_url' => $tourUrl,
     'copyright' => $copy, 'bottom_links' => $bottom, 'bottom_note' => $note,
